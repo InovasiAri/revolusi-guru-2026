@@ -1,0 +1,2822 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Revolusi Semangat Guru — SMA Negeri 1 Simpang Tiga</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    // Konfigurasi tema warna & tipografi keynote internasional
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            navyDeep: '#071426',
+            midnight: '#102746',
+            electric: '#2878E5',
+            cyanGlow: '#35C6E8',
+            goldAccent: '#D7B56D',
+            softGray: '#AAB6C5'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       SISTEM DESAIN KEYNOTE, ANIMASI HALUS & MODE PROYEKTOR / REDUCE MOTION
+       ========================================================================= */
+    :root {
+      --bg-deep: #071426;
+      --bg-card: rgba(16, 39, 70, 0.78);
+      --accent-blue: #2878E5;
+      --accent-cyan: #35C6E8;
+      --accent-gold: #D7B56D;
+      --text-muted: #AAB6C5;
+      --anim-speed: 0.55s;
+    }
+
+    body.reduce-motion *,
+    body.reduce-motion *::before,
+    body.reduce-motion *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+
+    body.projector-mode .slide-stage {
+      font-size: 1.08rem;
+    }
+
+    body.projector-mode .slide-title-main {
+      font-size: clamp(2.1rem, 4.4vw, 3.8rem);
+    }
+
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(16, 39, 70, 0.86), rgba(10, 25, 47, 0.92));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .gold-border {
+      border-color: rgba(215, 181, 109, 0.55);
+      box-shadow: 0 18px 45px -15px rgba(215, 181, 109, 0.18);
+    }
+
+    @keyframes slideReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.65; }
+    }
+
+    .animate-slide-in {
+      animation: slideReveal var(--anim-speed) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-float {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    .animate-ambient {
+      animation: pulseGlow 7s ease-in-out infinite;
+    }
+
+    /* Custom scrollbar halus */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(7, 20, 38, 0.6);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(53, 198, 232, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(215, 181, 109, 0.6);
+    }
+
+    /* Mode cetak kartu komitmen */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #071426 !important;
+        overflow: visible !important;
+        height: auto !important;
+      }
+      header, footer, #notes-drawer, #overview-modal, .no-print {
+        display: none !important;
+      }
+      #slide-viewport {
+        overflow: visible !important;
+        height: auto !important;
+      }
+      .print-card {
+        break-inside: avoid;
+        background: #f8fafc !important;
+        color: #071426 !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+
+    /* Responsivitas tambahan untuk layar HP, tablet, dan laptop */
+    .slide-stage {
+      min-height: 0;
+      overscroll-behavior: contain;
+    }
+
+    @media (max-width: 640px) {
+      #notes-drawer {
+        position: fixed;
+        inset: 0;
+        width: 100% !important;
+        max-width: 100% !important;
+        z-index: 45;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-navyDeep text-white antialiased selection:bg-cyanGlow selection:text-navyDeep overflow-hidden min-h-dvh h-dvh w-full max-w-full flex flex-col">
+  </div>
+
+  <!-- ========================================================================
+       BILAH ATAS PRESENTASI (BRANDING, NAVIGASI BAGIAN, TIMER, KONTROL)
+       ======================================================================== -->
+  <header class="relative z-30 flex items-center justify-between gap-2 px-3 sm:px-6 py-2.5 bg-navyDeep/90 backdrop-blur-md border-b border-white/10 no-print">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <span class="w-2.5 h-2.5 rounded-full bg-goldAccent shrink-0"></span>
+      <div class="truncate">
+        <span class="text-xs sm:text-sm font-extrabold tracking-wide text-white">REVOLUSI SEMANGAT GURU</span>
+        <span class="hidden lg:inline text-xs text-softGray ml-2">• SMA Negeri 1 Simpang Tiga</span>
+      </div>
+    </div>
+
+    <!-- Navigasi Cepat Antar Bagian (A - G) -->
+    <nav id="section-nav" class="hidden 2xl:flex items-center gap-1 bg-midnight/80 p-1 rounded-xl border border-white/10" aria-label="Navigasi Bagian"></nav>
+
+    <!-- Kontrol Utilitas Presentasi -->
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <button id="btn-session-timer" type="button" title="Klik untuk menjeda/melanjutkan waktu sesi (Target 120:00)"
+        class="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-midnight border border-white/10 text-xs font-mono text-cyanGlow hover:border-cyanGlow/50 transition">
+        <span id="session-timer-label">00:00 / 120:00</span>
+      </button>
+
+      <button id="btn-toggle-projector" type="button" title="Mode Tampilan Proyektor"
+        class="hidden sm:inline-flex px-2.5 py-1.5 rounded-xl bg-midnight border border-white/10 text-xs font-semibold text-softGray hover:text-white hover:border-white/25 transition">
+        Proyektor
+      </button>
+
+      <button id="btn-toggle-motion" type="button" title="Kurangi / Aktifkan Animasi"
+        class="hidden sm:inline-flex px-2.5 py-1.5 rounded-xl bg-midnight border border-white/10 text-xs font-semibold text-softGray hover:text-white hover:border-white/25 transition">
+        Animasi: ON
+      </button>
+
+      <button id="btn-toggle-notes" type="button"
+        class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-midnight border border-goldAccent/40 text-xs font-bold text-goldAccent hover:bg-goldAccent hover:text-navyDeep transition flex items-center gap-1.5">
+        <span>Naskah Pemateri</span>
+      </button>
+
+      <button id="btn-overview" type="button" title="Ikhtisar 33 Slide"
+        class="px-2.5 py-1.5 rounded-xl bg-midnight border border-white/15 text-xs font-bold text-white hover:border-cyanGlow transition">
+        33 Slide
+      </button>
+
+      <button id="btn-fullscreen" type="button" title="Layar Penuh (Fullscreen)"
+        class="px-2.5 py-1.5 rounded-xl bg-electric/25 border border-cyanGlow/40 text-xs font-bold text-cyanGlow hover:bg-electric hover:text-white transition">
+        Layar Penuh
+      </button>
+    </div>
+  </header>
+
+  <!-- Indikator Progres Presentasi -->
+  <div class="relative z-30 h-1 w-full bg-white/10 no-print">
+    <div id="progress-bar" class="h-full bg-gradient-to-r from-electric via-cyanGlow to-goldAccent transition-all duration-300" style="width: 3.03%;"></div>
+  </div>
+
+  <!-- ========================================================================
+       AREA UTAMA SLIDE + PANEL SPEAKER NOTES TERPISAH
+       ======================================================================== -->
+  <div class="relative z-10 flex-1 min-h-0 flex overflow-hidden">
+    <main id="slide-viewport" class="slide-stage flex-1 h-full overflow-y-auto px-3 sm:px-6 lg:px-12 py-4 sm:py-6 flex flex-col justify-start sm:justify-center">
+      <!-- Konten slide dirender secara dinamis oleh JavaScript -->
+    </main>
+
+    <!-- Panel Naskah Pemateri / Speaker Notes -->
+    <aside id="notes-drawer" class="hidden w-full sm:w-96 lg:w-[27rem] bg-[#09182e]/95 backdrop-blur-xl border-l border-goldAccent/40 p-5 overflow-y-auto space-y-3.5 shadow-2xl no-print">
+      <div class="flex items-start justify-between gap-2 border-b border-white/15 pb-3">
+        <div>
+          <span id="notes-meta-badge" class="text-[10px] font-bold uppercase tracking-widest text-goldAccent block"></span>
+          <h3 id="notes-slide-title" class="text-base font-extrabold text-white mt-0.5"></h3>
+        </div>
+        <button id="btn-close-notes" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-white">
+          Tutup
+        </button>
+      </div>
+      <div id="notes-content-list" class="space-y-2.5 text-xs sm:text-sm leading-relaxed"></div>
+    </aside>
+  </div>
+
+  <!-- ========================================================================
+       BILAH BAWAH NAVIGASI (PREVIOUS, NOMOR SLIDE, NEXT, RESTART)
+       ======================================================================== -->
+  <footer class="relative z-30 flex items-center justify-between gap-2 sm:gap-3 px-3 sm:px-6 py-2.5 bg-navyDeep/95 border-t border-white/10 no-print shrink-0">
+    <div class="flex items-center gap-2 text-xs text-softGray min-w-0">
+      <span id="footer-section-badge" class="px-2.5 py-1 rounded-lg bg-midnight text-cyanGlow font-bold shrink-0"></span>
+      <span id="footer-slide-subtitle" class="truncate hidden md:inline"></span>
+    </div>
+
+    <div class="flex items-center gap-1.5 sm:gap-4 shrink-0">
+      <button id="btn-prev" type="button"
+        class="px-3 sm:px-4 py-2 rounded-xl bg-midnight hover:bg-electric/30 disabled:opacity-35 disabled:pointer-events-none border border-white/15 text-xs sm:text-sm font-bold text-white transition">
+        ← <span class="hidden sm:inline">Sebelumnya</span>
+      </button>
+
+      <div id="slide-counter" class="text-xs sm:text-sm font-extrabold text-white min-w-[3.75rem] sm:min-w-[4.5rem] text-center">
+        1 / 33
+      </div>
+
+      <button id="btn-next" type="button"
+        class="px-3 sm:px-4 py-2 rounded-xl bg-electric hover:bg-blue-500 disabled:opacity-35 disabled:pointer-events-none text-xs sm:text-sm font-bold text-white shadow-lg transition">
+        <span class="hidden sm:inline">Berikutnya</span> →
+      </button>
+    </div>
+
+    <button id="btn-restart" type="button"
+      class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-semibold text-softGray hover:text-white transition shrink-0">
+      <span class="hidden sm:inline">Mulai Ulang</span>
+      <span class="sm:hidden">Reset</span>
+    </button>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL IKHTISAR 33 SLIDE (SLIDE OVERVIEW)
+       ======================================================================== -->
+  <div id="overview-modal" class="hidden fixed inset-0 z-50 bg-navyDeep/95 backdrop-blur-xl p-4 sm:p-8 overflow-y-auto no-print">
+    <div class="max-w-6xl mx-auto space-y-6">
+      <div class="flex items-center justify-between border-b border-white/15 pb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Ikhtisar 33 Slide Presentasi</h2>
+          <p class="text-xs text-softGray">Klik kartu slide mana pun untuk melompat langsung ke bagian tersebut</p>
+        </div>
+        <button id="btn-close-overview" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold text-white">
+          Tutup (Esc)
+        </button>
+      </div>
+      <div id="overview-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT MURNI: DATA LENGKAP 33 SLIDE, SIMULASI, KUIS & KONTROL
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      // ----------------------------------------------------------------------
+      // 1. IDENTITAS RESMI PEMATERI & KONFIGURASI UTAMA
+      // ----------------------------------------------------------------------
+      const PRESENTER = {
+        name: "Abdul Hamid, S.Pd., M.Pd.",
+        position: "Kepala Bagian Kajian Strategis, Risalah, dan Persidangan",
+        institution: "Majelis Permusyawaratan Ulama Aceh (MPU Aceh)",
+        event: "Pelatihan Penguatan Karakter, Motivasi, dan Kolaborasi Guru",
+        school: "SMA Negeri 1 Simpang Tiga",
+        tagline: "KOMPAK – BERGERAK – BERDAMPAK",
+        duration: "120 Menit",
+        photoFile: "1001528902_2.jpg",
+        fallbackPhotoFile: "1001528902.jpg"
+      };
+
+      const STORAGE_KEYS = {
+        commitments: "rsg_html_commitments_v1",
+        poll: "rsg_html_poll_v1",
+        customPhoto: "rsg_html_presenter_photo_v2"
+      };
+
+      // Helper merender potret pemateri dengan keaslian wajah terjaga + fallback muat file lokal
+      function renderPortraitHTML(size = "large", extraClass = "") {
+        const savedCustom = safeGetStorage(STORAGE_KEYS.customPhoto, "");
+        const imgSrc = savedCustom || PRESENTER.photoFile;
+        const sizeMap = {
+          small: "w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-goldAccent shrink-0",
+          medium: "w-36 h-44 sm:w-48 sm:h-56 rounded-2xl border-2 border-goldAccent/75 shrink-0",
+          large: "w-44 h-56 sm:w-64 sm:h-80 md:w-72 md:h-96 rounded-2xl border-2 border-goldAccent/85 shrink-0"
+        };
+
+        return `
+          <div class="relative overflow-hidden bg-midnight shadow-2xl ${sizeMap[size] || sizeMap.large} ${extraClass}">
+            <img
+              src="${escapeAttr(imgSrc)}"
+              alt="${escapeAttr(PRESENTER.name)}"
+              data-tried-fallback="0"
+              onerror="window.handlePresenterImgError(this, '${size}')"
+              class="w-full h-full object-cover object-top"
+            />
+          </div>
+        `;
+      }
+
+      window.handlePresenterImgError = function (imgEl, size) {
+        if (imgEl.dataset.triedFallback === "0" && PRESENTER.fallbackPhotoFile) {
+          imgEl.dataset.triedFallback = "1";
+          imgEl.src = PRESENTER.fallbackPhotoFile;
+          return;
+        }
+        const parent = imgEl.parentElement;
+        if (!parent) return;
+        parent.innerHTML = `
+          <div onclick="document.getElementById('local-photo-uploader')?.click()"
+               title="Klik untuk menghubungkan file foto resmi pemateri (${PRESENTER.photoFile})"
+               class="w-full h-full flex flex-col items-center justify-center p-3 text-center cursor-pointer bg-gradient-to-b from-midnight to-navyDeep border border-dashed border-goldAccent/60">
+            <span class="text-xs font-bold text-goldAccent">Foto Resmi Pemateri</span>
+            <span class="text-[11px] text-white font-semibold mt-1">${escapeHtml(PRESENTER.name)}</span>
+            ${size !== "small" ? `
+              <span class="mt-2 px-2.5 py-1 rounded-lg bg-goldAccent/20 text-goldAccent text-[10px] font-bold border border-goldAccent/40">
+                Pilih File Foto Asli
+              </span>
+            ` : ""}
+          </div>
+        `;
+      };
+
+      window.handleLocalPhotoFile = function (input) {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          safeSetStorage(STORAGE_KEYS.customPhoto, ev.target.result);
+          renderSlide();
+        };
+        reader.readAsDataURL(file);
+      };
+
+      // ----------------------------------------------------------------------
+      // 2. DATA 10 SOAL KUIS INTERAKTIF (SLIDE 31)
+      // ----------------------------------------------------------------------
+      const QUIZ_DATA = [
+        {
+          q: "Apa inti perubahan dari 'Guru yang Bekerja' menjadi 'Guru yang Menginspirasi'?",
+          options: [
+            "Menyelesaikan seluruh administrasi mengajar tepat waktu tanpa terkecuali",
+            "Menghadirkan keteladanan, empati, dan dampak nyata pada karakter serta masa depan siswa",
+            "Menggunakan perangkat teknologi baru di setiap menit pembelajaran",
+            "Memberikan tugas tambahan agar siswa selalu sibuk belajar di rumah"
+          ],
+          correct: 1,
+          explanation: "Guru yang menginspirasi melampaui rutinitas administratif; ia menyentuh hati, menguatkan rasa percaya diri, dan membuka jalan masa depan peserta didik."
+        },
+        {
+          q: "Faktor apakah yang paling sering merusak kekompakan tim guru di sekolah?",
+          options: [
+            "Perbedaan usia antara guru senior dan guru muda",
+            "Ego pribadi, komunikasi tertutup, gosip, prasangka, dan saling menyalahkan",
+            "Pembagian jadwal mengajar yang berbeda antar mata pelajaran",
+            "Adanya evaluasi berkala terhadap program kerja sekolah"
+          ],
+          correct: 1,
+          explanation: "Perbedaan senior dan junior adalah kekuatan komplementer. Ego, komunikasi buruk, gosip, kurang percaya, dan saling menyalahkan adalah penghambat utama tim."
+        },
+        {
+          q: "Dalam metafora 'Satu Sekolah Satu Kapal', apa akibatnya jika guru mendayung ke arah berbeda?",
+          options: [
+            "Kapal melaju lebih cepat karena banyak tenaga bekerja",
+            "Energi habis terbuang dan kapal hanya berputar tanpa mencapai arah tujuan bersama",
+            "Siswa menjadi lebih mandiri menentukan arah belajar sendiri",
+            "Koordinasi sekolah menjadi lebih sederhana"
+          ],
+          correct: 1,
+          explanation: "Keselarasan arah (alignment) menentukan daya dorong kolektif. Tanpa arah bersama, usaha keras tidak menghasilkan kemajuan institusi yang optimal."
+        },
+        {
+          q: "Bagaimana cara konstruktif menjaga semangat saat menghadapi rutinitas mengajar yang padat?",
+          options: [
+            "Mengurangi interaksi dengan siswa agar energi tidak terkuras",
+            "Menyalahkan kondisi sekitar tanpa melakukan pembaruan",
+            "Menghubungkan kembali tugas harian dengan makna pengabdian dan saling menguatkan dengan rekan sejawat",
+            "Mengajar dengan cara yang sama persis setiap tahun tanpa refleksi"
+          ],
+          correct: 2,
+          explanation: "Mengingat kembali panggilan awal pengabdian, mencoba inovasi kecil, dan berbagi dukungan antar guru membantu memulihkan semangat profesional."
+        },
+        {
+          q: "Mengapa keteladanan guru memiliki pengaruh kuat bagi pembentukan karakter siswa?",
+          options: [
+            "Karena siswa mengamati konsistensi antara ucapan dan tindakan nyata setiap hari",
+            "Karena guru tidak perlu lagi memberi arahan atau nasihat",
+            "Karena keteladanan hanya menjadi tugas guru bimbingan konseling",
+            "Karena aturan tertulis sudah cukup membentuk karakter tanpa contoh"
+          ],
+          correct: 0,
+          explanation: "Peserta didik belajar paling kuat dari perilaku yang mereka saksikan secara konsisten—disiplin, kejujuran, keadilan, dan empati pendidik."
+        },
+        {
+          q: "Ketika seorang siswa tiba-tiba murung, pasif, dan sering mengabaikan tugas, langkah awal yang bijak adalah...",
+          options: [
+            "Memberikan teguran keras di depan kelas agar menjadi contoh bagi yang lain",
+            "Langsung memberi nilai terendah tanpa mencari tahu penyebabnya",
+            "Melakukan pendekatan personal penuh empati serta berkoordinasi dengan wali kelas/BK bila perlu",
+            "Mengabaikannya karena dianggap urusan pribadi siswa"
+          ],
+          correct: 2,
+          explanation: "Perubahan sikap mendadak sering menjadi tanda adanya hambatan belajar, emosi, atau keluarga. Empati dan koordinasi yang adil membantu menemukan solusi."
+        },
+        {
+          q: "Apa ciri utama pembelajaran aktif yang berpusat pada peserta didik?",
+          options: [
+            "Guru menjelaskan materi sepanjang jam pelajaran sementara siswa menyalin saja",
+            "Siswa terlibat aktif menyelidiki, bertanya, berdiskusi, berkolaborasi, dan mempresentasikan gagasan",
+            "Siswa dibiarkan tanpa panduan dan arahan tujuan belajar",
+            "Pembelajaran selalu dilakukan tanpa diskusi kelompok"
+          ],
+          correct: 1,
+          explanation: "Pembelajaran aktif menempatkan siswa sebagai pembelajar yang berpikir kritis dan berkolaborasi di bawah fasilitasi terarah dari guru."
+        },
+        {
+          q: "Bagaimana prinsip pemanfaatan Kecerdasan Buatan (AI) yang bertanggung jawab bagi guru?",
+          options: [
+            "Menyerahkan seluruh keputusan pendidikan dan penilaian sepenuhnya kepada AI",
+            "Memanfaatkan AI sebagai asisten inspirasi dan efisiensi sambil tetap memverifikasi fakta, menjaga privasi siswa, dan memegang kendali pedagogis",
+            "Mengunggah data pribadi siswa ke layanan publik tanpa pertimbangan privasi",
+            "Menganggap teknologi tidak pernah relevan dengan persiapan mengajar"
+          ],
+          correct: 1,
+          explanation: "AI membantu menyiapkan ide dan efisiensi kerja, tetapi etika digital, perlindungan data siswa, ketepatan fakta, dan empati guru tetap utama."
+        },
+        {
+          q: "Setelah mengidentifikasi masalah bersama di sekolah, langkah konstruktif berikutnya adalah...",
+          options: [
+            "Memperpanjang keluhan di ruang guru",
+            "Mencari pihak yang paling bersalah atas setiap kendala",
+            "Berdiskusi secara terbuka, berkolaborasi merumuskan solusi, bertindak nyata, dan mengevaluasi",
+            "Menunda perbaikan hingga tahun ajaran berikutnya"
+          ],
+          correct: 2,
+          explanation: "Pola pemecahan masalah yang sehat bergerak dari mengidentifikasi masalah menuju diskusi, kolaborasi, aksi nyata, dan evaluasi berkelanjutan."
+        },
+        {
+          q: "Apa makna semboyan 'KOMPAK – BERGERAK – BERDAMPAK' bagi SMA Negeri 1 Simpang Tiga?",
+          options: [
+            "Bekerja sendiri-sendiri sesuai mata pelajaran masing-masing",
+            "Bersatu dalam kekeluargaan, melakukan langkah perubahan nyata, dan melahirkan dampak positif bagi siswa serta martabat sekolah",
+            "Mengutamakan pencitraan luar tanpa memperbaiki proses belajar",
+            "Menunggu instruksi sebelum berkolaborasi"
+          ],
+          correct: 1,
+          explanation: "Kompak menyatukan energi tim, bergerak mewujudkan inovasi dan keteladanan, berdampak pada kemajuan karakter dan prestasi peserta didik."
+        }
+      ];
+
+      // ----------------------------------------------------------------------
+      // 3. DATA LENGKAP 33 SLIDE + SPEAKER NOTES (DURASI TOTAL 120 MENIT)
+      // ----------------------------------------------------------------------
+      const SLIDES = [
+        // BAGIAN A: PEMBUKAAN & PENGENALAN PEMATERI (5 Menit)
+        {
+          id: 1,
+          section: "A. Pembukaan",
+          duration: "2 Menit",
+          title: "Revolusi Semangat Guru",
+          notes: {
+            narasi: "Assalamu'alaikum warahmatullahi wabarakatuh. Salam sejahtera dan penuh hormat kepada Bapak dan Ibu Dewan Guru SMA Negeri 1 Simpang Tiga.",
+            inti: "Membuka pelatihan 120 menit dengan tema 'Revolusi Semangat Guru: Dari Guru yang Bekerja Menjadi Guru yang Menginspirasi' serta semboyan KOMPAK – BERGERAK – BERDAMPAK.",
+            contoh: "Revolusi semangat bukan berarti mengubah jati diri kita menjadi orang lain, melainkan menyalakan kembali api pengabdian yang tulus di dalam hati.",
+            pemantik: "Sudahkah kita siap menjadikan hari ini sebagai titik tolak penyegaran semangat bersama?",
+            aktivitas: "Ajak seluruh peserta menyebutkan bersama semboyan 'KOMPAK – BERGERAK – BERDAMPAK' dengan penuh keyakinan.",
+            diskusi: "Bangun suasana hangat, akrab, dan saling menghargai sejak menit pertama.",
+            transisi: "Izinkan saya memperkenalkan diri terlebih dahulu sebelum kita memulai refleksi."
+          }
+        },
+        {
+          id: 2,
+          section: "A. Pembukaan",
+          duration: "1 Menit",
+          title: "Profil Pemateri",
+          notes: {
+            narasi: "Bapak dan Ibu yang saya muliakan, nama saya Abdul Hamid, S.Pd., M.Pd., saat ini mengemban amanah sebagai Kepala Bagian Kajian Strategis, Risalah, dan Persidangan di Majelis Permusyawaratan Ulama Aceh (MPU Aceh).",
+            inti: "Menghadirkan profil narasumber secara jelas dan proporsional sebagai mitra penguatan karakter, motivasi, dan kolaborasi pendidik.",
+            contoh: "Dalam kajian strategis kemasyarakatan di Aceh, kualitas keteladanan guru di sekolah selalu menjadi fondasi utama pembinaan generasi muda.",
+            pemantik: "Mari kita jadikan ruang pertemuan ini sebagai tempat bertukar gagasan yang jujur dan konstruktif.",
+            aktivitas: "Sapa dewan guru di sisi kiri, tengah, dan kanan ruangan secara ramah.",
+            diskusi: "Tegaskan bahwa forum ini adalah ruang berbagi pengalaman dan saling menguatkan.",
+            transisi: "Mari kita awali dengan satu pertanyaan reflektif yang menyentuh nurani kita."
+          }
+        },
+        {
+          id: 3,
+          section: "A. Pembukaan",
+          duration: "1 Menit",
+          title: "Pertanyaan yang Menggugah",
+          notes: {
+            narasi: "Bapak dan Ibu, mari kita tarik napas sejenak dan baca pertanyaan di layar dengan penuh kejujuran pada diri sendiri.",
+            inti: "Mengajak peserta meninjau kembali keaslian semangat mengajar sejak awal mengabdi.",
+            contoh: "Saat pertama kali berdiri di depan kelas, ada harapan besar bahwa kehadiran kita akan membantu murid memahami ilmu dan menata masa depan.",
+            pemantik: "Apakah hari ini kita masih mengajar dengan semangat yang sama seperti ketika pertama kali memilih menjadi guru?",
+            aktivitas: "Beri jeda hening sekitar 15 detik agar setiap guru sempat merenung tanpa terburu-buru.",
+            diskusi: "Tidak ada jawaban benar atau salah—pertanyaan ini adalah cermin penyemangat bagi kita semua.",
+            transisi: "Mari kita lihat dua potret orientasi kehadiran guru yang sering kita jumpai dalam keseharian."
+          }
+        },
+        {
+          id: 4,
+          section: "A. Pembukaan",
+          duration: "1 Menit",
+          title: "Realitas Dunia Pendidikan",
+          notes: {
+            narasi: "Di dunia pendidikan, selalu ada perbedaan antara sekadar menuntaskan tugas rutin dengan hadir untuk memberi dampak.",
+            inti: "Membandingkan orientasi penggugur kewajiban administratif/rutin dengan orientasi berdampak bagi pertumbuhan siswa.",
+            contoh: "Guru yang sekadar menyelesaikan tugas berfokus pada jam mengajar selesai; guru yang memberi dampak memperhatikan apakah siswa bertumbuh lebih baik.",
+            pemantik: "Aspek mana yang paling sering menjadi perhatian utama kita belakangan ini?",
+            aktivitas: "Klik tombol perbandingan di layar untuk menampilkan sorotan masing-masing orientasi.",
+            diskusi: "Ajak guru menyadari bahwa keseimbangan administrasi dan dampak manusiawi sangat menentukan kepuasan batin.",
+            transisi: "Karena sesungguhnya, peran guru memiliki jangkauan makna yang jauh lebih luas."
+          }
+        },
+        {
+          id: 5,
+          section: "A. Pembukaan",
+          duration: "2 Menit",
+          title: "Makna Sejati Menjadi Guru",
+          notes: {
+            narasi: "Guru bukan sekadar penyampai materi. Guru adalah pembuka masa depan.",
+            inti: "Menjelaskan pengaruh guru terhadap siswa, keluarga, masyarakat, dan generasi mendatang.",
+            contoh: "Satu kalimat dorongan dari guru dapat mengubah cara pandang seorang anak tentang masa depannya, yang kemudian berdampak pada keluarganya.",
+            pemantik: "Siapa satu guru di masa lalu yang paling berbekas dalam perjalanan hidup Bapak dan Ibu?",
+            aktivitas: "Persilakan 1–2 peserta berbagi secara singkat sikap guru teladan yang menginspirasi mereka.",
+            diskusi: "Hubungkan kenangan masa lalu tersebut dengan peran kita hari ini bagi siswa SMA Negeri 1 Simpang Tiga.",
+            transisi: "Agar dampak besar ini terwujud secara berkelanjutan, kita perlu membangun kekompakan tim. Mari masuk ke Bagian B."
+          }
+        },
+
+        // BAGIAN B: MEMBANGUN KEKOMPAKAN & KERJA TIM (25 Menit)
+        {
+          id: 6,
+          section: "B. Kekompakan",
+          duration: "4 Menit",
+          title: "Satu Sekolah, Satu Keluarga, Satu Tujuan",
+          notes: {
+            narasi: "Tidak ada sekolah hebat jika gurunya berjalan sendiri-sendiri.",
+            inti: "Menegaskan bahwa sekolah adalah tanggung jawab bersama, melebur ego dan sekat, serta menyatukan peran guru senior dan junior.",
+            contoh: "Guru senior membawa kematangan pengalaman dan ketenangan; guru muda membawa kesegaran ide dan kecepatan adaptasi—keduanya saling melengkapi.",
+            pemantik: "Bagaimana kita bisa memperkuat saling dukung lintas mata pelajaran dan lintas generasi di sekolah ini?",
+            aktivitas: "Ajak guru saling memberi salam hormat atau senyum apresiasi kepada rekan di sebelahnya.",
+            diskusi: "Tekankan bahwa kekompakan tumbuh dari rasa saling menghormati dan niat memajukan bersama.",
+            transisi: "Mari kita lihat simulasi perbedaan antara tim yang terpecah dan tim yang solid."
+          }
+        },
+        {
+          id: 7,
+          section: "B. Kekompakan",
+          duration: "5 Menit",
+          title: "Simulasi: Tim Terpecah vs Tim Solid",
+          notes: {
+            narasi: "Mari kita uji dua skenario dinamika kerja tim di lingkungan sekolah.",
+            inti: "Membandingkan Skenario A (kerja individual, komunikasi lemah, tanggung jawab terpecah) dengan Skenario B (kolaborasi, komunikasi terbuka, tanggung jawab bersama).",
+            contoh: "Ketika komunikasi terputus, masalah kecil bisa menjadi beban berlarut; ketika tim solid, persoalan siswa dibahas bersama secara bijak.",
+            pemantik: "Perubahan indikator mana yang paling terasa manfaatnya bagi suasana ruang guru kita?",
+            aktivitas: "Beralihlah antara Skenario A dan Skenario B pada panel simulasi di layar sambil membaca perubahan indikator.",
+            diskusi: "Ajak peserta menilai secara objektif kekuatan komunikasi internal sekolah.",
+            transisi: "Lalu, apa saja kebiasaan yang diam-diam dapat merusak kekompakan kita?"
+          }
+        },
+        {
+          id: 8,
+          section: "B. Kekompakan",
+          duration: "4 Menit",
+          title: "Apa yang Merusak Kekompakan?",
+          notes: {
+            narasi: "Kekompakan tim sering kali melemah bukan karena faktor luar, melainkan karena tujuh hambatan internal.",
+            inti: "Membahas Ego, Komunikasi Buruk, Gosip, Kurang Percaya, Persaingan Tidak Sehat, Saling Menyalahkan, dan Sikap Acuh Tak Acuh.",
+            contoh: "Sikap saling menyalahkan saat program kurang berjalan hanya menghabiskan energi tanpa memperbaiki keadaan.",
+            pemantik: "Dari ketujuh poin ini, mana yang paling perlu kita cegah bersama sejak hari ini?",
+            aktivitas: "Klik satu per satu tombol elemen di layar untuk membuka penjelasan dan langkah penawarnya.",
+            diskusi: "Dorong kesadaran bersama untuk menjaga lisan, prasangka baik, dan kepedulian antarsesama.",
+            transisi: "Mari kita bayangkan perjalanan sekolah kita melalui sebuah metafora kapal."
+          }
+        },
+        {
+          id: 9,
+          section: "B. Kekompakan",
+          duration: "4 Menit",
+          title: "Refleksi: Apakah Kita Mendayung ke Arah yang Sama?",
+          notes: {
+            narasi: "Jika sekolah ini adalah sebuah kapal, apakah kita sedang mendayung ke arah yang sama?",
+            inti: "Visualisasi metafora kapal untuk menggambarkan pentingnya keselarasan arah gerak seluruh pendidik.",
+            contoh: "Kapal akan melaju mantap jika seluruh pendayung memiliki arah pandang yang seragam dan saling menyesuaikan irama.",
+            pemantik: "Apakah arah dayung kita hari ini sudah selaras dengan visi memajukan peserta didik?",
+            aktivitas: "Klik tombol simulasi arah dayung pada layar untuk membandingkan pergerakan kapal.",
+            diskusi: "Ajak peserta merefleksikan keselarasan tujuan bersama di SMA Negeri 1 Simpang Tiga.",
+            transisi: "Sekarang saatnya kita berdiskusi dalam kelompok kecil selama lima menit."
+          }
+        },
+        {
+          id: 10,
+          section: "B. Kekompakan",
+          duration: "8 Menit",
+          title: "Diskusi Kelompok: Jika Sekolah Ini Milik Kita Bersama",
+          notes: {
+            narasi: "Bapak dan Ibu, mari kita berdiskusi dalam kelompok kecil selama 5 menit dengan fokus pada tiga pertanyaan utama.",
+            inti: "Membahas penyebab kurang kompak, hal yang perlu diubah agar kembali bersemangat, dan tiga perubahan nyata untuk memajukan sekolah.",
+            contoh: "Perubahan nyata bisa berupa kesepakatan budaya menyapa, berbagi strategi kelas, atau pendampingan siswa secara terpadu.",
+            pemantik: "Apa tiga perubahan paling realistis dan berdampak yang bisa kita sepakati bersama?",
+            aktivitas: "Jalankan timer hitung mundur 5 menit (Mulai/Jeda/Reset) dan catat poin diskusi pada kartu jawaban di layar.",
+            diskusi: "Minta 2–3 kelompok menyampaikan ringkasan hasil diskusinya secara singkat.",
+            transisi: "Kekompakan tim akan semakin kuat ketika motivasi setiap guru juga terawat. Mari masuk ke Bagian C."
+          }
+        },
+
+        // BAGIAN C: MEMULIHKAN MOTIVASI GURU (25 Menit)
+        {
+          id: 11,
+          section: "C. Motivasi",
+          duration: "4 Menit",
+          title: "Makna Pengabdian dalam Mengajar",
+          notes: {
+            narasi: "Mengajar adalah perpaduan antara dedikasi hati, tanggung jawab profesional, dan kebahagiaan melihat siswa berhasil.",
+            inti: "Meneguhkan kembali makna pengabdian pendidik di tengah kesibukan tugas sehari-hari.",
+            contoh: "Melihat siswa yang tadinya ragu akhirnya mampu memahami materi dan menunjukkan sikap lebih baik adalah hadiah batin yang tak ternilai.",
+            pemantik: "Apa makna terdalam menjadi guru bagi diri Bapak dan Ibu saat ini?",
+            aktivitas: "Ajak peserta menuliskan atau menyebutkan satu kata kunci makna mengajar.",
+            diskusi: "Kaitkan makna pengabdian dengan ketenangan dan ketulusan bekerja.",
+            transisi: "Mari kita tengok kembali perjalanan kita sejak hari pertama mengabdi."
+          }
+        },
+        {
+          id: 12,
+          section: "C. Motivasi",
+          duration: "6 Menit",
+          title: "Ingat Kembali Hari Pertama Anda Mengajar",
+          notes: {
+            narasi: "Mari kita telusuri empat pertanyaan refleksi pada linimasa perjalanan profesi kita.",
+            inti: "Menjawab: Apa yang menginspirasi dahulu? Apa yang berubah sekarang? Apa yang membuat bertahan? Semangat apa yang perlu dihidupkan kembali?",
+            contoh: "Banyak pendidik tetap bertahan karena melihat masa depan anak-anak didik yang membutuhkan bimbingan sabar.",
+            pemantik: "Semangat apa yang paling ingin kita hidupkan kembali mulai minggu ini?",
+            aktivitas: "Klik keempat tahap pada linimasa interaktif di layar secara berurutan.",
+            diskusi: "Beri ruang bagi peserta untuk menyelaraskan kembali harapan awal dengan kondisi saat ini.",
+            transisi: "Terkadang rutinitas dapat memicu kejenuhan; mari kita cermati perbedaannya dengan mengajar penuh makna."
+          }
+        },
+        {
+          id: 13,
+          section: "C. Motivasi",
+          duration: "5 Menit",
+          title: "Kelelahan Rutinitas vs Mengajar Penuh Makna",
+          notes: {
+            narasi: "Ada perbedaan besar antara menjalankan rutinitas berulang dan mengajar dengan kesadaran makna.",
+            inti: "Membahas kelelahan profesional, motivasi, dan cara merawat antusiasme secara sehat (tanpa klaim medis).",
+            contoh: "Menyisipkan variasi diskusi atau mengapresiasi usaha kecil siswa sering kali menyegarkan suasana kelas sekaligus semangat guru.",
+            pemantik: "Kebiasaan rutin apa yang bisa kita beri sentuhan makna baru agar tidak terasa hambar?",
+            aktivitas: "Beralihlah antara tampilan Rutinitas Repetitif dan Mengajar Penuh Makna di layar.",
+            diskusi: "Tekankan pentingnya saling menyemangati di lingkungan kerja agar tidak merasa sendirian.",
+            transisi: "Mari kita simak bagaimana pengaruh satu orang guru dapat mengubah perjalanan seorang siswa."
+          }
+        },
+        {
+          id: 14,
+          section: "C. Motivasi",
+          duration: "5 Menit",
+          title: "Dampak Satu Orang Guru",
+          notes: {
+            narasi: "Mari kita ikuti kisah fiktif seorang siswa yang bertumbuh berkat perhatian dan kepercayaan gurunya.",
+            inti: "Menunjukkan bagaimana dorongan guru membantu siswa menumbuhkan rasa percaya diri, mengenali potensi, dan meraih kemajuan.",
+            contoh: "Sebuah kalimat pengakuan atas potensi siswa sering menjadi titik balik keberanian mereka untuk melangkah maju.",
+            pemantik: "Bagaimana kita dapat menjadi penyemangat bagi siswa yang sedang meragukan kemampuannya?",
+            aktivitas: "Klik Tahap 1 hingga Tahap 4 pada simulasi kisah interaktif di layar.",
+            diskusi: "Ajak peserta mengingat momen ketika perhatian kecil guru berdampak besar pada siswa.",
+            transisi: "Mari kita resapi pesan motivasi berikut sebelum melangkah ke keteladanan."
+          }
+        },
+        {
+          id: 15,
+          section: "C. Motivasi",
+          duration: "5 Menit",
+          title: "Pesan Motivasi Utama",
+          notes: {
+            narasi: "Jangan sampai kita terlalu sibuk menyelesaikan pekerjaan, hingga lupa bahwa pekerjaan kita adalah membangun masa depan manusia.",
+            inti: "Menegaskan kembali manusia sebagai pusat utama dari seluruh pekerjaan pendidikan.",
+            contoh: "Berkas dan administrasi penting sebagai pendukung, namun pembentukan manusia berkarakter adalah tujuan utama.",
+            pemantik: "Sudahkah orientasi kita menempatkan pembentukan manusia di tempat terdepan?",
+            aktivitas: "Hadirkan jeda refleksi singkat dan baca kalimat utama dengan penuh penekanan.",
+            diskusi: "Bangun kesadaran bahwa setiap pertemuan di kelas adalah kesempatan membentuk masa depan.",
+            transisi: "Semangat yang hidup harus tercermin dalam keteladanan sehari-hari. Mari masuk ke Bagian D."
+          }
+        },
+
+        // BAGIAN D: GURU SEBAGAI TELADAN (20 Menit)
+        {
+          id: 16,
+          section: "D. Keteladanan",
+          duration: "4 Menit",
+          title: "Guru Membentuk Karakter",
+          notes: {
+            narasi: "Guru membentuk karakter melalui teladan nyata dalam keseharian di sekolah.",
+            inti: "Membahas Integritas, Disiplin, Tanggung Jawab, Empati, Keadilan, Rasa Hormat, serta Nilai Agama dan Moral.",
+            contoh: "Kejujuran dan keadilan guru saat menilai dan membimbing menjadi teladan moral yang sangat membekas.",
+            pemantik: "Nilai karakter mana yang menjadi teladan utama kita di hadapan peserta didik?",
+            aktivitas: "Klik satu per satu pilar karakter di layar untuk membaca uraiannya.",
+            diskusi: "Tegaskan bahwa keteladanan adalah bahasa paling mudah dipahami oleh siswa.",
+            transisi: "Mari kita bandingkan dua contoh sikap guru terkait ketepatan waktu."
+          }
+        },
+        {
+          id: 17,
+          section: "D. Keteladanan",
+          duration: "5 Menit",
+          title: "Simulasi: Selaraskan Ucapan dan Tindakan",
+          notes: {
+            narasi: "Mari kita bandingkan dua kondisi: guru yang menuntut disiplin waktu namun sering terlambat, dengan guru yang konsisten tepat waktu.",
+            inti: "Menunjukkan pengaruh konsistensi perilaku guru terhadap sikap dan kebiasaan disiplin siswa.",
+            contoh: "Konsistensi hadir tepat waktu menunjukkan penghargaan terhadap proses belajar dan waktu bersama.",
+            pemantik: "Bagaimana sikap kita sehari-hari memengaruhi cara siswa memandang aturan?",
+            aktivitas: "Pilih opsi Guru A dan Guru B pada simulasi di layar untuk melihat perbedaannya.",
+            diskusi: "Ajak peserta berefleksi secara jujur dan saling menguatkan dalam kedisiplinan.",
+            transisi: "Keteladanan juga tampak ketika kita menghadapi siswa yang mulai kehilangan motivasi."
+          }
+        },
+        {
+          id: 18,
+          section: "D. Keteladanan",
+          duration: "6 Menit",
+          title: "Studi Kasus: Siswa Kehilangan Motivasi",
+          notes: {
+            narasi: "Bayangkan seorang siswa yang biasanya cukup terlibat tiba-tiba menjadi pendiam, jarang berpartisipasi, dan mengabaikan tugas.",
+            inti: "Memilih salah satu dari empat respons guru dan membahas penjelasan berbasis empati, komunikasi, keadilan, dan kolaborasi.",
+            contoh: "Mengajak bicara secara empatik dan berkoordinasi dengan wali kelas/BK membantu memahami situasi tanpa menghakimi.",
+            pemantik: "Pilihan mana yang paling mencerminkan pendekatan pembinaan yang adil dan peduli?",
+            aktivitas: "Minta peserta memilih salah satu dari 4 opsi di layar lalu bahas penjelasan yang muncul.",
+            diskusi: "Bahas pentingnya menjaga martabat siswa sekaligus bekerja sama dengan pihak terkait di sekolah.",
+            transisi: "Sikap saling menghormati ini menjadi fondasi bagi terciptanya lingkungan sekolah yang aman."
+          }
+        },
+        {
+          id: 19,
+          section: "D. Keteladanan",
+          duration: "5 Menit",
+          title: "Membangun Sekolah yang Aman dan Bermartabat",
+          notes: {
+            narasi: "Sekolah yang sehat adalah ruang belajar yang aman, adil, dan menghormati setiap peserta didik.",
+            inti: "Membahas pencegahan perundungan, pencegahan diskriminasi, menghargai perbedaan, komunikasi positif, dan lingkungan belajar yang aman.",
+            contoh: "Komunikasi yang santun dan empatik membantu mencegah perundungan serta membuat siswa berani bertanya.",
+            pemantik: "Langkah apa yang bisa kita perkuat agar setiap siswa merasa aman dan dihargai?",
+            aktivitas: "Klik kelima simpul ekosistem sekolah pada layar untuk meninjau penjelasannya.",
+            diskusi: "Satukan komitmen menjaga ruang kelas bebas dari perundungan dan diskriminasi.",
+            transisi: "Lingkungan yang aman akan semakin hidup dengan pembelajaran yang inovatif. Mari masuk ke Bagian E."
+          }
+        },
+
+        // BAGIAN E: PEMBELAJARAN INOVATIF & BERPUSAT PADA SISWA (20 Menit)
+        {
+          id: 20,
+          section: "E. Inovasi Kelas",
+          duration: "3 Menit",
+          title: "Menata Ulang Pembelajaran di Kelas",
+          notes: {
+            narasi: "Pembelajaran yang monoton perlu terus dikembangkan agar tetap relevan dan menggugah rasa ingin tahu siswa.",
+            inti: "Menjelaskan alasan perlunya pembaruan metode mengajar yang berpusat pada keterlibatan siswa.",
+            contoh: "Mengaitkan materi dengan persoalan sehari-hari membuat siswa melihat manfaat nyata dari apa yang dipelajari.",
+            pemantik: "Bagaimana cara membuat awal pembelajaran lebih menarik perhatian siswa?",
+            aktivitas: "Ajak peserta berbagi satu ide pemantik awal pelajaran yang efektif.",
+            diskusi: "Tekankan bahwa inovasi dapat dimulai dari langkah sederhana dan terukur.",
+            transisi: "Mari kita bandingkan suasana kelas tradisional dengan kelas aktif."
+          }
+        },
+        {
+          id: 21,
+          section: "E. Inovasi Kelas",
+          duration: "5 Menit",
+          title: "Simulasi: Kelas Tradisional vs Kelas Aktif",
+          notes: {
+            narasi: "Mari kita lihat perbedaan antara kelas yang didominasi guru dengan kelas yang mendorong keaktifan siswa.",
+            inti: "Membandingkan kelas tradisional (guru mendominasi, siswa menyimak, partisipasi terbatas) dan kelas aktif (siswa menyelidiki, berdiskusi, bertanya, berkolaborasi, mempresentasikan).",
+            contoh: "Dalam kelas aktif, guru mengarahkan proses berpikir kritis sementara siswa terlibat langsung mengolah gagasan.",
+            pemantik: "Bagian mana dari pembelajaran aktif yang paling mudah diterapkan di kelas Bapak dan Ibu?",
+            aktivitas: "Klik tombol Kelas Tradisional dan Kelas Aktif pada layar untuk melihat perbandingannya.",
+            diskusi: "Bahas peran guru sebagai pemandu dan fasilitator pembelajaran bermakna.",
+            transisi: "Untuk mendukung pembelajaran tersebut, mari kita cermati lima kompetensi guru."
+          }
+        },
+        {
+          id: 22,
+          section: "E. Inovasi Kelas",
+          duration: "4 Menit",
+          title: "Guru Siap Masa Depan (5 Kompetensi)",
+          notes: {
+            narasi: "Lima kompetensi utama ini membantu siswa bertumbuh menghadapi tantangan masa depan.",
+            inti: "Menjelaskan berpikir kritis, kreativitas, kolaborasi, komunikasi, dan literasi digital beserta contoh penerapannya di kelas.",
+            contoh: "Memberi tugas diskusi kelompok berbasis masalah melatih kolaborasi sekaligus berpikir kritis dan komunikasi.",
+            pemantik: "Kompetensi mana yang ingin lebih kita tonjolkan pada semester ini?",
+            aktivitas: "Klik kelima kartu kompetensi di layar untuk membaca aplikasi praktisnya.",
+            diskusi: "Sesuaikan penerapan kompetensi dengan karakteristik mata pelajaran masing-masing.",
+            transisi: "Terkait literasi digital, mari kita bahas pemanfaatan Kecerdasan Buatan (AI) secara bijak."
+          }
+        },
+        {
+          id: 23,
+          section: "E. Inovasi Kelas",
+          duration: "4 Menit",
+          title: "Kecerdasan Buatan (AI) dalam Pendidikan",
+          notes: {
+            narasi: "AI dapat menjadi alat bantu bagi guru, bukan pengganti pertimbangan profesional dan keteladanan pendidik.",
+            inti: "Menunjukkan contoh penggunaan pada perencanaan, asesmen, media, diferensiasi, simulasi, dan inspirasi, disertai etika digital, privasi, dan verifikasi fakta.",
+            contoh: "Guru dapat memakai AI untuk menyusun draf ide kegiatan, lalu memeriksa keakuratan fakta dan menyesuaikannya dengan kebutuhan siswa.",
+            pemantik: "Mengapa verifikasi fakta dan perlindungan privasi data siswa wajib dijaga saat menggunakan teknologi?",
+            aktivitas: "Klik tab contoh pemanfaatan di layar dan perhatikan poin etika digital di sisi kanan.",
+            diskusi: "Tegaskan bahwa keputusan akhir dan tanggung jawab mendidik tetap berada di tangan guru.",
+            transisi: "Mari kita praktikkan pemilihan strategi pembelajaran aktif pada satu contoh topik."
+          }
+        },
+        {
+          id: 24,
+          section: "E. Inovasi Kelas",
+          duration: "4 Menit",
+          title: "Simulasi Pembelajaran Interaktif",
+          notes: {
+            narasi: "Misalkan siswa mempelajari topik pencemaran lingkungan. Bagaimana cara membuat pembelajaran lebih hidup?",
+            inti: "Menampilkan simulasi interaktif untuk Investigasi Kelompok, Pembelajaran Berbasis Proyek, Debat Kelas, dan Presentasi Digital.",
+            contoh: "Setiap pendekatan melatih keterampilan berbeda: proyek melatih aksi nyata, debat melatih argumen dan sikap menghargai pendapat.",
+            pemantik: "Pendekatan mana yang paling sesuai dengan tujuan pembelajaran dan kondisi siswa?",
+            aktivitas: "Klik keempat pilihan strategi di layar untuk melihat skenario aktivitas dan hasilnya.",
+            diskusi: "Bandingkan kelebihan masing-masing metode untuk berbagai topik pelajaran.",
+            transisi: "Selanjutnya, mari kita melihat tantangan sekolah dan cara mengatasinya melalui studi kasus. Masuk ke Bagian F."
+          }
+        },
+
+        // BAGIAN F: STUDI KASUS & PEMECAHAN MASALAH
+        {
+          id: 25,
+          section: "F. Studi Kasus",
+          duration: "3 Menit",
+          title: "Tantangan Realistis di Sekolah",
+          notes: {
+            narasi: "Kita meninjau empat skenario simulasi tantangan yang umum dibahas dalam pengembangan sekolah.",
+            inti: "Memperkenalkan 4 skenario fiktif: kurangnya komunikasi guru, rendahnya motivasi siswa, kurangnya kolaborasi program, dan pembelajaran monoton.",
+            contoh: "Skenario ini disusun sebagai bahan latihan analisis bersama secara objektif.",
+            pemantik: "Dari empat situasi simulasi ini, mana yang menarik untuk kita telaah lebih dalam?",
+            aktivitas: "Tinjau keempat kartu tantangan pada layar.",
+            diskusi: "Jaga suasana diskusi tetap konstruktif dan berorientasi pada perbaikan sistem.",
+            transisi: "Mari buka Laboratorium Studi Kasus untuk membedah setiap skenario."
+          }
+        },
+        {
+          id: 26,
+          section: "F. Studi Kasus",
+          duration: "4 Menit",
+          title: "Laboratorium Studi Kasus Interaktif",
+          notes: {
+            narasi: "Pilih salah satu kasus untuk melihat situasi, masalah, akar penyebab, pertanyaan diskusi, solusi, dan hasil yang diharapkan.",
+            inti: "Melatih cara berpikir sistematis dari gejala menuju akar masalah dan solusi kolaboratif.",
+            contoh: "Menyelesaikan masalah dari akar penyebabnya mencegah terulangnya kendala yang sama di kemudian hari.",
+            pemantik: "Solusi mana yang paling memungkinkan untuk diwujudkan bersama secara bertahap?",
+            aktivitas: "Pilih Kasus 1 sampai Kasus 4 pada layar untuk melihat rincian analisisnya.",
+            diskusi: "Ajak peserta menghubungkan analisis kasus dengan praktik kerja tim di sekolah.",
+            transisi: "Agar solusi terus berjalan, kita perlu mengubah pola pikir dari sekadar mengeluh menjadi bertindak."
+          }
+        },
+        {
+          id: 27,
+          section: "F. Studi Kasus",
+          duration: "3 Menit",
+          title: "Dari Mengeluh Menuju Pemecahan Masalah",
+          notes: {
+            narasi: "Mari kita cermati alur dari mengeluh menuju pemecahan masalah secara terarah.",
+            inti: "Menjelaskan tahapan: Mengeluh → Mengidentifikasi → Berdiskusi → Berkolaborasi → Bertindak → Mengevaluasi.",
+            contoh: "Mengeluh tanpa langkah lanjut tidak mengubah keadaan; berdiskusi dan berkolaborasi membuka jalan perubahan.",
+            pemantik: "Bagaimana kita membiasakan diri bergerak cepat dari keluhan menuju langkah perbaikan?",
+            aktivitas: "Klik tahapan proses di layar untuk menelusuri alur perubahan.",
+            diskusi: "Tekankan pentingnya evaluasi agar setiap langkah terus membaik.",
+            transisi: "Kini kita sampai pada penyatuan visi dan komitmen bersama. Mari masuk ke Bagian G."
+          }
+        },
+
+        // BAGIAN G: SATU VISI, SATU KOMITMEN, KUIS & PENUTUP
+        {
+          id: 28,
+          section: "G. Komitmen",
+          duration: "3 Menit",
+          title: "Membangun Sekolah Unggul Bersama",
+          notes: {
+            narasi: "Membangun sekolah unggul membutuhkan visi bersama, tanggung jawab, rasa saling menghormati, disiplin, kolaborasi, dan perbaikan berkelanjutan.",
+            inti: "Menyatukan langkah seluruh warga sekolah dalam semangat kebersamaan.",
+            contoh: "Keunggulan sekolah lahir dari konsistensi harian banyak orang, bukan dari satu pihak saja.",
+            pemantik: "Bagaimana peran kita masing-masing dalam menjaga mutu dan martabat sekolah?",
+            aktivitas: "Soroti enam unsur utama penguatan sekolah unggul di layar.",
+            diskusi: "Perkuat rasa memiliki bersama terhadap SMA Negeri 1 Simpang Tiga.",
+            transisi: "Mari kita tetapkan tiga komitmen nyata yang dapat dimulai dari diri sendiri."
+          }
+        },
+        {
+          id: 29,
+          section: "G. Komitmen",
+          duration: "4 Menit",
+          title: "Tiga Komitmen Perubahan",
+          notes: {
+            narasi: "Setiap peserta diajak menentukan satu perubahan pribadi, satu perubahan praktik kelas, dan satu kontribusi untuk kekompakan tim.",
+            inti: "Merumuskan komitmen yang jelas, jujur, dan dapat dijalankan.",
+            contoh: "Komitmen sederhana yang dijalankan konsisten jauh lebih bermakna daripada rencana besar yang tidak terlaksana.",
+            pemantik: "Apa tiga komitmen nyata yang ingin Bapak dan Ibu pegang mulai hari ini?",
+            aktivitas: "Klik kartu komitmen pada layar untuk menandai kesiapan pelaksanaan.",
+            diskusi: "Beri kesempatan peserta merumuskan komitmen sebelum menuliskannya di dinding komitmen.",
+            transisi: "Mari kita tuliskan komitmen tersebut pada Dinding Komitmen dan ikuti jajak pendapat singkat."
+          }
+        },
+        {
+          id: 30,
+          section: "G. Komitmen",
+          duration: "5 Menit",
+          title: "Dinding Komitmen & Jajak Pendapat Lokal",
+          notes: {
+            narasi: "Silakan tuliskan komitmen pada kartu digital yang tersedia dan pilih prioritas utama menurut pandangan Anda pada jajak pendapat lokal.",
+            inti: "Menampilkan komitmen tersimpan secara lokal di browser, mendukung cetak/ekspor, serta menampilkan hasil voting lokal secara transparan.",
+            contoh: "Komitmen yang dituliskan dan dicetak dapat menjadi pengingat bersama di ruang guru atau kelas.",
+            pemantik: "Menurut Anda, apa yang paling penting untuk memajukan sekolah?",
+            aktivitas: "Isi formulir komitmen, klik Tempel Komitmen, klik opsi jajak pendapat, dan gunakan tombol Cetak bila diperlukan.",
+            diskusi: "Bacakan beberapa komitmen yang muncul dan bahas hasil jajak pendapat lokal.",
+            transisi: "Selanjutnya, mari kita ikuti kuis interaktif 10 soal untuk mengulas kembali materi."
+          }
+        },
+        {
+          id: 31,
+          section: "G. Komitmen",
+          duration: "5 Menit",
+          title: "Kuis Pengetahuan Interaktif (10 Soal)",
+          notes: {
+            narasi: "Mari kita jawab 10 soal pilihan ganda bersama-sama dengan umpan balik langsung dan penjelasan di setiap nomor.",
+            inti: "Mengulas kekompakan, etika profesi, motivasi, karakter, pembelajaran berpusat pada siswa, AI yang bertanggung jawab, kolaborasi, dan pemecahan masalah.",
+            contoh: "Diskusikan alasan di balik setiap jawaban agar pemahaman semakin mantap.",
+            pemantik: "Pelajaran penting apa yang paling menguatkan dari pembahasan soal-soal tadi?",
+            aktivitas: "Pilih jawaban A, B, C, atau D pada tiap soal, lanjutkan hingga hasil akhir, dan gunakan tombol Ulangi Kuis bila ingin mengulang.",
+            diskusi: "Beri apresiasi atas partisipasi dan skor yang diraih peserta.",
+            transisi: "Kini mari kita memasuki momen refleksi akhir dan pembacaan ikrar bersama."
+          }
+        },
+        {
+          id: 32,
+          section: "G. Komitmen",
+          duration: "4 Menit",
+          title: "Refleksi Akhir & Ikrar Bersama Guru",
+          notes: {
+            narasi: "Jika bukan kita yang memulai perubahan, siapa lagi? Jika bukan sekarang, kapan lagi? Mari kita bacakan ikrar bersama dengan penuh kesungguhan.",
+            inti: "Menyampaikan refleksi akhir dan membacakan deklarasi kolektif guru SMA Negeri 1 Simpang Tiga.",
+            contoh: "Ikrar ini menjadi pengingat bahwa kita berjalan sebagai satu keluarga besar yang saling mendukung.",
+            pemantik: "Sudahkah kita siap melangkah bersama dengan semangat baru?",
+            aktivitas: "Ajak peserta membaca naskah ikrar bersama-sama dan menutup dengan: GURU KOMPAK, SISWA HEBAT, SEKOLAH BERMARTABAT!",
+            diskusi: "Hadirkan suasana khidmat, penuh rasa hormat, dan optimisme.",
+            transisi: "Mari kita tutup pertemuan ini dengan pesan kebersamaan dari pemateri."
+          }
+        },
+        {
+          id: 33,
+          section: "G. Komitmen",
+          duration: "4 Menit",
+          title: "Penutup & Identitas Pemateri",
+          notes: {
+            narasi: "Sekolah hebat tidak dibangun oleh satu orang hebat, tetapi oleh banyak guru yang mau bergerak bersama.",
+            inti: "Menyampaikan pernyataan penutup, menampilkan identitas resmi pemateri beserta foto asli, dan menutup pelatihan 120 menit.",
+            contoh: "Semoga setiap langkah pengabdian Bapak dan Ibu membawa kebaikan bagi peserta didik dan kemajuan SMA Negeri 1 Simpang Tiga.",
+            pemantik: "Mari kita wujudkan semangat KOMPAK – BERGERAK – BERDAMPAK dalam tindakan nyata setiap hari.",
+            aktivitas: "Sampaikan ucapan terima kasih dan salam penutup dengan hangat.",
+            diskusi: "Sesi foto bersama atau penutupan resmi oleh panitia.",
+            transisi: "Selesai. Wassalamu'alaikum warahmatullahi wabarakatuh."
+          }
+        }
+      ];
+
+      // ----------------------------------------------------------------------
+      // 4. STATE APLIKASI & PENYIMPANAN LOKAL (LOCALSTORAGE)
+      // ----------------------------------------------------------------------
+      const state = {
+        slideIndex: 0,
+        notesOpen: false,
+        projectorMode: false,
+        reduceMotion: false,
+        sessionSeconds: 0,
+        sessionRunning: true,
+
+        // State interaktif tiap slide
+        s4Mode: "impact",
+        s7Scenario: "B",
+        s8Selected: 0,
+        s9Aligned: true,
+        s10Seconds: 300,
+        s10Running: false,
+        s10Answers: {
+          q1: "Kurangnya ruang diskusi rutin dan adanya sekat komunikasi antarkelompok.",
+          q2: "Menghidupkan saling menghargai, komunikasi terbuka, dan saling menyemangati.",
+          q3: "1) Budaya sapa dan disiplin bersama, 2) Berbagi praktik baik antar guru, 3) Pendampingan siswa terpadu."
+        },
+        s12Step: 0,
+        s13Mode: "meaningful",
+        s14Stage: 0,
+        s16Pillar: 0,
+        s17Mode: "consistent",
+        s18Choice: null,
+        s19Node: 0,
+        s21Mode: "active",
+        s22Comp: 0,
+        s23Tab: "perencanaan",
+        s24Strategy: "investigasi",
+        s26Case: 0,
+        s27Step: 5,
+        s29Checks: [true, true, true],
+
+        // Komitmen & Polling Lokal
+        commitments: safeGetStorage(STORAGE_KEYS.commitments, [
+          {
+            id: 1,
+            name: "Perwakilan Dewan Guru",
+            role: "Pendidik • SMA Negeri 1 Simpang Tiga",
+            text: "Saya berkomitmen mengajar dengan hati, memberi teladan disiplin dan empati, serta memperkuat kekompakan bersama rekan sejawat."
+          }
+        ]),
+        pollVotes: safeGetStorage(STORAGE_KEYS.poll, {
+          "Kekompakan guru": 12,
+          "Kualitas pembelajaran": 11,
+          "Kedisiplinan": 8,
+          "Kepemimpinan": 7,
+          "Kolaborasi seluruh warga sekolah": 14
+        }),
+        lastPollChoice: "",
+
+        // Kuis 10 Soal
+        quizIndex: 0,
+        quizAnswers: {},
+        quizFinished: false
+      };
+
+      // Elemen DOM utama
+      const viewport = document.getElementById("slide-viewport");
+      const progressBar = document.getElementById("progress-bar");
+      const slideCounter = document.getElementById("slide-counter");
+      const footerSectionBadge = document.getElementById("footer-section-badge");
+      const footerSlideSubtitle = document.getElementById("footer-slide-subtitle");
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const btnRestart = document.getElementById("btn-restart");
+      const notesDrawer = document.getElementById("notes-drawer");
+      const overviewModal = document.getElementById("overview-modal");
+
+      // ----------------------------------------------------------------------
+      // 5. FUNGSI UTILITAS KEAMANAN & FORMAT
+      // ----------------------------------------------------------------------
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function escapeAttr(str) {
+        return escapeHtml(str);
+      }
+
+      function safeGetStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function safeSetStorage(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (err) {
+          // Abaikan jika penyimpanan dibatasi browser
+        }
+      }
+
+      function formatClock(totalSecs) {
+        const safe = Math.max(0, Math.floor(totalSecs));
+        const m = String(Math.floor(safe / 60)).padStart(2, "0");
+        const s = String(safe % 60).padStart(2, "0");
+        return `${m}:${s}`;
+      }
+
+      // ----------------------------------------------------------------------
+      // 6. NAVIGASI, FULLSCREEN, OVERVIEW & SPEAKER NOTES
+      // ----------------------------------------------------------------------
+      function goToSlide(index) {
+        const clamped = Math.max(0, Math.min(SLIDES.length - 1, index));
+        state.slideIndex = clamped;
+        renderSlide();
+        updateChrome();
+        viewport.scrollTop = 0;
+      }
+
+      function updateChrome() {
+        const current = SLIDES[state.slideIndex];
+        const pct = ((state.slideIndex + 1) / SLIDES.length) * 100;
+        if (progressBar) progressBar.style.width = `${pct}%`;
+        if (slideCounter) slideCounter.textContent = `${state.slideIndex + 1} / ${SLIDES.length}`;
+        if (footerSectionBadge) footerSectionBadge.textContent = current.section;
+        if (footerSlideSubtitle) footerSlideSubtitle.textContent = `• ${current.title}`;
+
+        if (btnPrev) btnPrev.disabled = state.slideIndex === 0;
+        if (btnNext) btnNext.disabled = state.slideIndex === SLIDES.length - 1;
+
+        renderSectionNav();
+        renderSpeakerNotes();
+      }
+
+      function renderSectionNav() {
+        const navEl = document.getElementById("section-nav");
+        if (!navEl) return;
+        const sections = [
+          { label: "A. Pembukaan", start: 0 },
+          { label: "B. Kekompakan", start: 5 },
+          { label: "C. Motivasi", start: 10 },
+          { label: "D. Keteladanan", start: 15 },
+          { label: "E. Inovasi", start: 19 },
+          { label: "F. Studi Kasus", start: 24 },
+          { label: "G. Komitmen", start: 27 }
+        ];
+        const activePrefix = SLIDES[state.slideIndex].section.slice(0, 2);
+        navEl.innerHTML = sections.map(sec => {
+          const active = sec.label.startsWith(activePrefix);
+          return `
+            <button type="button" onclick="window.goToSlide(${sec.start})"
+              class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+                active ? "bg-electric text-white" : "text-softGray hover:text-white"
+              }">
+              ${escapeHtml(sec.label)}
+            </button>
+          `;
+        }).join("");
+      }
+
+      function renderSpeakerNotes() {
+        const current = SLIDES[state.slideIndex];
+        document.getElementById("notes-meta-badge").textContent = `${current.section} • Estimasi ${current.duration}`;
+        document.getElementById("notes-slide-title").textContent = `Slide ${current.id}: ${current.title}`;
+
+        const items = [
+          { label: "Narasi Penyampaian", val: current.notes.narasi, tone: "text-cyanGlow" },
+          { label: "Penjelasan Inti", val: current.notes.inti, tone: "text-goldAccent" },
+          { label: "Contoh Relevan", val: current.notes.contoh, tone: "text-white" },
+          { label: "Pertanyaan Pemantik", val: current.notes.pemantik, tone: "text-cyanGlow" },
+          { label: "Instruksi Aktivitas", val: current.notes.aktivitas, tone: "text-emerald-300" },
+          { label: "Arahan Diskusi", val: current.notes.diskusi, tone: "text-white" },
+          { label: "Kalimat Transisi", val: current.notes.transisi, tone: "text-goldAccent" }
+        ];
+
+        document.getElementById("notes-content-list").innerHTML = items.map(it => `
+          <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider ${it.tone} mb-1">${escapeHtml(it.label)}</div>
+            <p class="text-white/90 text-xs sm:text-[13px]">${escapeHtml(it.val)}</p>
+          </div>
+        `).join("");
+      }
+
+      function renderOverviewGrid() {
+        const grid = document.getElementById("overview-grid");
+        if (!grid) return;
+        grid.innerHTML = SLIDES.map((s, idx) => {
+          const isCurrent = idx === state.slideIndex;
+          return `
+            <button type="button" onclick="window.selectOverviewSlide(${idx})"
+              class="p-4 rounded-2xl border text-left transition flex flex-col justify-between ${
+                isCurrent
+                  ? "bg-electric/30 border-goldAccent text-white shadow-lg"
+                  : "glass-panel border-white/10 text-softGray hover:border-cyanGlow/60 hover:text-white"
+              }">
+              <div>
+                <div class="flex items-center justify-between text-[10px] font-extrabold uppercase mb-1">
+                  <span class="text-goldAccent">Slide ${s.id}</span>
+                  <span>${escapeHtml(s.duration)}</span>
+                </div>
+                <div class="text-sm font-bold text-white leading-snug">${escapeHtml(s.title)}</div>
+              </div>
+              <div class="text-[11px] mt-3 opacity-80">${escapeHtml(s.section)}</div>
+            </button>
+          `;
+        }).join("");
+      }
+
+      window.goToSlide = goToSlide;
+      window.selectOverviewSlide = function (idx) {
+        overviewModal.classList.add("hidden");
+        goToSlide(idx);
+      };
+
+      // ----------------------------------------------------------------------
+      // 7. RENDER KONTEN MASING-MASING DARI 33 SLIDE
+      // ----------------------------------------------------------------------
+      function renderSlide() {
+        const n = state.slideIndex + 1;
+        let html = "";
+
+        switch (n) {
+          // SLIDE 1: CINEMATIC OPENING
+          case 1:
+            html = `
+              <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                  <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-goldAccent/15 border border-goldAccent/45 text-goldAccent text-xs font-extrabold uppercase tracking-wider">
+                    ${escapeHtml(PRESENTER.event)}
+                  </div>
+                  <p class="text-xs sm:text-sm font-extrabold tracking-[0.22em] text-cyanGlow uppercase">
+                    ${escapeHtml(PRESENTER.school)} • Durasi ${escapeHtml(PRESENTER.duration)}
+                  </p>
+                  <h1 class="slide-title-main text-3xl sm:text-5xl xl:text-6xl font-black tracking-tight text-white leading-[1.1]">
+                    REVOLUSI<br />
+                    <span class="bg-gradient-to-r from-white via-cyanGlow to-goldAccent bg-clip-text text-transparent">
+                      SEMANGAT GURU
+                    </span>
+                  </h1>
+                  <p class="text-lg sm:text-2xl text-softGray font-medium max-w-2xl mx-auto lg:mx-0">
+                    Dari Guru yang Bekerja Menjadi Guru yang Menginspirasi
+                  </p>
+                  <div class="inline-block px-5 py-2.5 rounded-xl bg-electric/20 border border-cyanGlow/40">
+                    <span class="text-sm sm:text-base font-black tracking-[0.18em] text-goldAccent">
+                      ${escapeHtml(PRESENTER.tagline)}
+                    </span>
+                  </div>
+                  <div class="pt-3 border-t border-white/10 max-w-xl mx-auto lg:mx-0">
+                    <p class="text-[11px] uppercase tracking-widest text-softGray">Pemateri</p>
+                    <p class="text-lg sm:text-xl font-extrabold text-white mt-0.5">${escapeHtml(PRESENTER.name)}</p>
+                    <p class="text-xs sm:text-sm text-cyanGlow">${escapeHtml(PRESENTER.position)} — ${escapeHtml(PRESENTER.institution)}</p>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-5 flex flex-col items-center">
+                  <div class="relative animate-float">
+                    <div class="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-electric/30 via-cyanGlow/20 to-goldAccent/30 blur-xl"></div>
+                    ${renderPortraitHTML("large", "relative z-10")}
+                  </div>
+                  <input id="local-photo-uploader" type="file" accept="image/*" class="hidden" onchange="window.handleLocalPhotoFile(this)" />
+                </div>
+              </div>
+            `;
+            break;
+
+          // SLIDE 2: PROFIL PEMATERI
+          case 2:
+            html = `
+              <div class="max-w-5xl mx-auto w-full glass-panel gold-border rounded-3xl p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-5 flex flex-col items-center">
+                  ${renderPortraitHTML("large")}
+                  <input id="local-photo-uploader" type="file" accept="image/*" class="hidden" onchange="window.handleLocalPhotoFile(this)" />
+                </div>
+                <div class="md:col-span-7 space-y-5 text-center md:text-left">
+                  <span class="inline-block px-3.5 py-1 rounded-full bg-electric/20 border border-cyanGlow/40 text-cyanGlow text-xs font-extrabold uppercase tracking-widest">
+                    Profil Pemateri Utama
+                  </span>
+                  <div>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white">${escapeHtml(PRESENTER.name)}</h2>
+                    <div class="h-1 w-24 bg-gradient-to-r from-goldAccent to-cyanGlow rounded-full mt-2 mx-auto md:mx-0"></div>
+                  </div>
+                  <div class="p-5 rounded-2xl bg-navyDeep/70 border border-white/10 space-y-4">
+                    <div>
+                      <p class="text-[11px] uppercase tracking-widest text-goldAccent font-bold">Jabatan Saat Ini</p>
+                      <p class="text-base sm:text-xl font-bold text-white mt-1">${escapeHtml(PRESENTER.position)}</p>
+                    </div>
+                    <div class="pt-3 border-t border-white/10">
+                      <p class="text-[11px] uppercase tracking-widest text-cyanGlow font-bold">Lembaga</p>
+                      <p class="text-base sm:text-lg font-bold text-white mt-1">${escapeHtml(PRESENTER.institution)}</p>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap justify-center md:justify-start gap-2 text-xs text-softGray">
+                    <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10">${escapeHtml(PRESENTER.school)}</span>
+                    <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10">${escapeHtml(PRESENTER.event)}</span>
+                  </div>
+                </div>
+              </div>
+            `;
+            break;
+
+          // SLIDE 3: PERTANYAAN REFLEKTIF AWAL
+          case 3:
+            html = `
+              <div class="max-w-4xl mx-auto w-full text-center space-y-6">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-goldAccent/15 border border-goldAccent/40 text-goldAccent text-xs font-extrabold uppercase tracking-widest">
+                  Jeda Refleksi Mendalam
+                </span>
+                <blockquote class="slide-title-main text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight">
+                  “Apakah hari ini kita masih mengajar dengan <span class="text-goldAccent">semangat yang sama</span> seperti ketika pertama kali memilih menjadi guru?”
+                </blockquote>
+                <p class="text-sm sm:text-lg text-softGray max-w-2xl mx-auto">
+                  Ambil jeda sejenak untuk menyelaraskan kembali niat, rasa syukur, dan panggilan hati sebagai pendidik.
+                </p>
+              </div>
+            `;
+            break;
+
+          // SLIDE 4: REALITAS DUNIA PENDIDIKAN (PERBANDINGAN INTERAKTIF)
+          case 4:
+            html = `
+              <div class="max-w-5xl mx-auto w-full space-y-6">
+                <div class="text-center space-y-2">
+                  <h2 class="slide-title-main text-2xl sm:text-4xl font-extrabold text-white">Realitas Dunia Pendidikan</h2>
+                  <p class="text-sm sm:text-base text-softGray">Klik untuk menyoroti orientasi kerja pendidik di sekolah</p>
+                  <div class="inline-flex p-1 rounded-2xl bg-midnight border border-white/15">
+                    <button type="button" onclick="window.setS4Mode('work')"
+                      class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+                        state.s4Mode === "work" ? "bg-amber-500/25 text-amber-300 border border-amber-400/50" : "text-softGray hover:text-white"
+                      }">
+                      Sekadar Menyelesaikan Tugas
+                    </button>
+                    <button type="button" onclick="window.setS4Mode('impact')"
+                      class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+                        state.s4Mode === "impact" ? "bg-electric text-white shadow-lg" : "text-softGray hover:text-white"
+                      }">
+                      Hadir Memberikan Dampak
+                    </button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div onclick="window.setS4Mode('work')" class="cursor-pointer glass-panel rounded-3xl p-6 border transition ${
+                    state.s4Mode === "work" ? "border-amber-400/70 scale-[1.01]" : "border-white/10 opacity-70"
+                  }">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300">ORIENTASI TUGAS</span>
+                    <h3 class="text-xl font-extrabold text-white mt-3 mb-3">Guru yang Sekadar Menyelesaikan Tugas</h3>
+                    <ul class="space-y-2.5 text-sm text-softGray">
+                      <li>• Berfokus pada pengguguran jam mengajar dan kewajiban administratif semata.</li>
+                      <li>• Cenderung melihat hambatan belajar siswa sebagai beban tambahan.</li>
+                      <li>• Menjalani hari mengajar sebagai rutinitas yang melelahkan.</li>
+                    </ul>
+                  </div>
+
+                  <div onclick="window.setS4Mode('impact')" class="cursor-pointer glass-panel rounded-3xl p-6 border transition ${
+                    state.s4Mode === "impact" ? "border-cyanGlow scale-[1.01] gold-border" : "border-white/10 opacity-70"
+                  }">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyanGlow/20 text-cyanGlow">ORIENTASI DAMPAK</span>
+                    <h3 class="text-xl font-extrabold text-white mt-3 mb-3">Guru yang Hadir untuk Memberikan Dampak</h3>
+                    <ul class="space-y-2.5 text-sm text-white/90">
+                      <li>• Berupaya menumbuhkan rasa percaya diri, nalar, dan karakter peserta didik.</li>
+                      <li>• Menjadikan keteladanan sikap sebagai bagian utama proses mendidik.</li>
+                      <li>• Menghadirkan kepuasan batin melalui pertumbuhan nyata siswa.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            `;
+            break;
+
+          // SLIDE 5: MAKNA SEJATI MENJADI GURU
+          case 5: {
+            const circles = [
+              { title: "Peserta Didik", desc: "Menemukan arah belajar, rasa percaya diri, dan karakter yang kuat." },
+              { title: "Keluarga", desc: "Menghadirkan harapan dan kebanggaan melalui perubahan sikap anak." },
+              { title: "Masyarakat", desc: "Membentuk warga yang santun, jujur, dan berkontribusi positif." },
+              { title: "Generasi Masa Depan", desc: "Menyiapkan estafet kepemimpinan berintegritas untuk masa depan." }
+            ];
+            html = `
+              <div class="max-w-6xl mx-auto w-full space-y-6">
+                <div class="text-center max-w-4xl mx-auto space-y-2">
+                  <span class="text-xs font-extrabold uppercase tracking-widest text-goldAccent">Panggilan Jiwa Pendidik</span>
+                  <h2 class="slide-title-main text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+                    “Guru bukan sekadar penyampai materi. <span class="text-cyanGlow">Guru adalah pembuka masa depan.</span>”
+                  </h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  ${circles.map((c, idx) => `
+                    <div class="glass-panel rounded-2xl p-5 border border-white/12 flex flex-col justify-between">
+                      <div>
+                        <span class="text-xs font-extrabold text-goldAccent">DAMPAK 0${idx + 1}</span>
+                        <h3 class="text-lg font-extrabold text-white mt-1 mb-2">${escapeHtml(c.title)}</h3>
+                        <p class="text-sm text-softGray leading-relaxed">${escapeHtml(c.desc)}</p>
+                      </div>
+                      <div class="h-1 w-12 bg-cyanGlow/60 rounded-full mt-4"></div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            `;
+            break;
+          }
+
+          // SLIDE 6: SATU SEKOLAH, SATU KELUARGA, SATU TUJUAN (BAGIAN B)
+          case 6:
+            html = `
+              <div class="max-w-6xl mx-auto w-full space-y-5">
+                <div class="glass-panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 border border-white/15">
+                  <div class="flex items-center gap-3">
+                    ${renderPortraitHTML("small")}
+                    <div>
+                      <span class="text-[11px] font-extrabold uppercase tracking-widest text-cyanGlow">Bagian B • Membangun Kekompakan & Kerja Tim</span>
+                      <h2 class="text-xl sm:text-3xl font-extrabold text-white">Satu Sekolah, Satu Keluarga, Satu Tujuan</h2>
+                    </div>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-goldAccent/15 text-goldAccent text-xs font-bold">${escapeHtml(PRESENTER.school)}</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div class="glass-panel rounded-2xl p-5 space-y-2">
+                    <h3 class="text-base font-extrabold text-white">Tanggung Jawab Bersama</h3>
+                    <p class="text-sm text-softGray">Sekolah adalah rumah dan tanggung jawab bersama seluruh pendidik, bukan beban satu pihak saja.</p>
+                  </div>
+                  <div class="glass-panel rounded-2xl p-5 space-y-2">
+                    <h3 class="text-base font-extrabold text-white">Melebur Ego & Sekat</h3>
+                    <p class="text-sm text-softGray">Menghilangkan ego pribadi dan sekat antar mata pelajaran demi kebaikan bersama.</p>
+                  </div>
+                  <div class="glass-panel rounded-2xl p-5 space-y-2">
+                    <h3 class="text-base font-extrabold text-white">Senior & Junior Saling Melengkapi</h3>
+                    <p class="text-sm text-softGray">Menghargai perbedaan kepribadian dan pengalaman serta saling mendukung setiap hari.</p>
+                  </div>
+                </div>
+
+                <div class="glass-panel gold-border rounded-2xl p-5 text-center">
+                  <p class="text-lg sm:text-2xl font-extrabold text-white">
+                    “Tidak ada sekolah hebat jika gurunya berjalan sendiri-sendiri.”
+                  </p>
+                </div>
+              </div>
+            `;
+            break;
+
+          // SLIDE 7: SIMULASI TIM TERPECAH VS TIM SOLID
+          case 7: {
+            const solid = state.s7Scenario === "B";
+            html = `
+              <div class="max-w-5xl mx-auto w-full space-y-5">
+                <div class="text-center space-y-2">
+                  <h2 class="slide-title-main text-2xl sm:text-4xl font-extrabold text-white">Simulasi: Tim Terpecah vs Tim Solid</h2>
+                  <p class="text-sm text-softGray">Pilih skenario untuk melihat konsekuensi nyata bagi sekolah</p>
+                  <div class="inline-flex gap-3 pt-1">
+                    <button type="button" onclick="window.setS7Scenario('A')"
+                      class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition ${
+                        !solid ? "bg-rose-500 text-white shadow-lg" : "bg-midnight text-softGray border border-white/15"
+                      }">
+                      Skenario A: Tim Terpecah
+                    </button>
+                    <button type="button" onclick="window.setS7Scenario('B')"
+                      class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition ${
+                        solid ? "bg-emerald-500 text-navyDeep shadow-lg" : "bg-midnight text-softGray border border-white/15"
+                      }">
+                      Skenario B: Tim Solid
+                    </button>
+                  </div>
+                </div>
+
+                <div class="glass-panel rounded-3xl p-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                  <div class="space-y-3">
+                    <span class="px-3 py-1 rounded-full text-xs font-extrabold ${
+                      solid ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/20 text-rose-300"
+                    }">
+                      ${solid ? "KONSEKUENSI TIM SOLID" : "KONSEKUENSI TIM TERPECAH"}
+                    </span>
+                    <h3 class="text-xl font-extrabold text-white">
+                      ${solid
+                        ? "Guru Berkolaborasi, Berkomunikasi & Berbagi Tanggung Jawab"
+                        : "Guru Bekerja Individual, Komunikasi Lemah & Tanggung Jawab Terpecah"}
+                    </h3>
+                    <p class="text-sm text-softGray leading-relaxed">
+                      ${solid
+                        ? "Koordinasi berjalan terbuka, kesulitan siswa dibahas bersama, dan program sekolah saling ditopang sehingga tercipta energi positif."
+                        : "Informasi terhambat, penanganan siswa tidak seragam, dan muncul kelelahan akibat bekerja sendiri-sendiri."}
+                    </p>
+                  </div>
+                  <div class="bg-navyDeep/75 rounded-2xl p-5 border border-white/10 space-y-3">
+                    ${[
+                      ["Kekompakan & Komunikasi", solid ? 92 : 35],
+                      ["Kualitas Pembinaan Siswa", solid ? 90 : 40],
+                      ["Ketuntasan Program Sekolah", solid ? 88 : 38]
+                    ].map(([label, val]) => `
+                      <div>
+                        <div class="flex justify-between text-xs font-bold mb-1">
+                          <span class="text-white">${label}</span>
+                          <span class="${solid ? "text-emerald-300" : "text-rose-300"}">${val}%</span>
+                        </div>
+                        <div class="h-2.5 rounded-full bg-white/10 overflow-hidden">
+                          <div class="h-full rounded-full transition-all duration-500 ${
+                            solid ? "bg-gradient-to-r from-electric to-emerald-400" : "bg-rose-500"
+                          }" style="width: ${val}%"></div>
+                        </div>
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
+              </div>
+            `;
+            break;
+          }
+
+          // SLIDE 8: APA YANG MERUSAK KEKOMPAKAN? (DIAGRAM 7 ELEMEN)
+          case 8: {
+            const list = [
+              { title: "Ego", desc: "Mengutamakan kehendak atau sudut pandang sendiri sehingga menyulitkan kesepakatan tim." },
+              { title: "Komunikasi Buruk", desc: "Minimnya dialog terbuka memicu salah tafsir dan jarak antar anggota tim." },
+              { title: "Gosip", desc: "Membicarakan kekurangan rekan tanpa solusi yang melemahkan rasa saling percaya." },
+              { title: "Kurang Percaya", desc: "Rasa curiga membuat kerja sama terasa berjarak dan kurang tulus." },
+              { title: "Persaingan Tidak Sehat", desc: "Berlomba menonjolkan diri secara kurang sehat sehingga melemahkan kebersamaan." },
+              { title: "Saling Menyalahkan", desc: "Fokus mencari kesalahan pihak lain saat muncul kendala, bukan mencari jalan keluar." },
+              { title: "Sikap Acuh Tak Acuh", desc: "Merasa tidak terkait dengan masalah bersama dan membiarkan rekan berjalan sendiri." }
+            ];
+            const active = list[state.s8Selected] || list[0];
+            html = `
+              <div class="max-w-5xl mx-auto w-full space-y-5">
+                <div class="text-center space-y-1">
+                  <h2 class="slide-title-main text-2xl sm:text-4xl font-extrabold text-white">Apa yang Merusak Kekompakan?</h2>
+                  <p class="text-sm text-softGray">Klik setiap elemen diagram untuk melihat penjelasan</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2">
+                  ${list.map((item, i) => `
+                    <button type="button" onclick="window.setS8Selected(${i})"
+                      class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+                        state.s8Selected === i
+                          ? "bg-goldAccent text-navyDeep shadow-lg scale-[1.03]"
+                          : "glass-panel text-white hover:border-cyanGlow"
+                      }">
+                      ${i + 1}. ${escapeHtml(item.title)}
+                    </button>
+                  `).join("")}
+                </div>
+                <div class="glass-panel gold-border rounded-3xl p-6 sm:p-8 max-w-3xl mx-auto text-center space-y-2">
+                  <span class="text-xs font-extrabold uppercase tracking-widest text-cyanGlow">Elemen Terpilih</span>
+                  <h3 class="text-2xl font-extrabold text-white">${escapeHtml(active.title)}</h3>
+                  <p class="text-sm sm:text-base text-softGray leading-relaxed">${escapeHtml(active.desc)}</p>
+                </div>
+              </div>
+            `;
+            break;
+          }
+
+          // SLIDE 9: METAFORA KAPAL & DAYUNG
+          case 9:
+            html = `
+              <div class="max-w-4xl mx-auto w-full text-center space-y-6">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-cyanGlow">Metafora Perjalanan Bersama</span>
+                <h2 class="slide-title-main text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+                  “Jika sekolah ini adalah sebuah kapal, apakah kita sedang mendayung ke arah yang sama?”
+                </h2>
+
+                <div class="glass-panel rounded-3xl p-6 space-y-5">
+                  <div class="relative h-36 rounded-2xl bg-gradient-to-b from-navyDeep to-[#143763] border border-white/10 flex items-center justify-center overflow-hidden">
+                    <svg class="w-24 h-24 text-goldAccent transition-transform duration-700 ${
+                      state.s9Aligned ? "translate-x-4 rotate-0" : "-translate-x-4 -rotate-6 text-rose-400"
+                    }" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M2 20c2.5 1.5 5.5 1.5 8 0s5.5-1.5 8 0 4 1 4 1" />
+                      <path d="M4 15h16l-2 4H6l-2-4z" />
+                      <path d="M12 4v11M12 4l6 6h-6" />
+                    </svg>
+                  </div>
+                  <p class="text-sm sm:text-base font-semibold text-white">
+                    ${state.s9Aligned
+                      ? "Arah Dayung Selaras: Seluruh pendidik mendayung ke tujuan yang sama sehingga kapal melaju mantap."
+                      : "Arah Dayung Berbeda: Tenaga terpecah ke berbagai arah sehingga laju bersama menjadi kurang terarah."}
+                  </p>
+                  <div class="flex flex-wrap justify-center gap-3">
+                    <button type="button" onclick="window.setS9Aligned(false)"
+                      class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${
+                        !state.s9Aligned ? "bg-rose-500 text-white" : "bg-white/10 text-softGray hover:text-white"
+                      }">
+                      Arah Berbeda-Beda
+                    </button>
+                    <button type="button" onclick="window.setS9Aligned(true)"
+                      class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${
+                        state.s9Aligned ? "bg-cyanGlow text-navyDeep" : "bg-white/10 text-softGray hover:text-white"
+                      }">
+                      Mendayung ke Arah yang Sama
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+            break;
+
+          // SLIDE 10: DISKUSI KELOMPOK + TIMER 5 MENIT + KARTU JAWABAN
+          case 10:
+            html = `
+              <div class="max-w-6xl mx-auto w-full space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-goldAccent">Sesi Diskusi Terarah</span>
+                    <h2 class="text-xl sm:text-3xl font-extrabold text-white">JIKA SEKOLAH INI MILIK KITA BERSAMA</h2>
+                  </div>
+                  <div class="glass-panel gold-border rounded-2xl px-4 py-2 flex items-center gap-2.5">
+                    <span class="text-xs font-bold text-softGray">Timer:</span>
+                    <span id="group-timer-display" class="font-mono text-xl font-black text-cyanGlow">${formatClock(state.s10Seconds)}</span>
+                    <button type="button" onclick="window.toggleGroupTimer()" class="px-3 py-1 rounded-lg bg-electric text-white text-xs font-bold">
+                      ${state.s10Running ? "Jeda" : "Mulai"}
+                    </button>
+                    <button type="button" onclick="window.resetGroupTimer()" class="px-2.5 py-1 rounded-lg bg-white/10 text-white text-xs font-bold">
+                      Reset
+                    </button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  ${[
+                    { key: "q1", label: "1. Apa yang selama ini membuat guru kurang kompak?" },
+                    { key: "q2", label: "2. Apa yang harus kita ubah agar guru kembali bersemangat?" },
+                    { key: "q3", label: "3. Apa tiga perubahan nyata untuk memajukan sekolah?" }
+                  ].map(card => `
+                    <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between space-y-3">
+                      <h3 class="text-sm sm:text-base font-extrabold text-white leading-snug">${escapeHtml(card.label)}</h3>
+                      <textarea rows="4" oninput="window.updateGroupAnswer('${card.key}', this.value)"
+                        class="w-full rounded-xl bg-navyDeep/80 border border-white/15 p-3 text-xs sm:text-sm text-white focus:outline-none focus:border-cyanGlow"
+                        placeholder="Tuliskan poin diskusi kelompok...">${escapeHtml(state.s10Answers[card.key])}</textarea>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            `;
+            break;
+
+          // SLIDE 11: MAKNA MENGAJAR (BAGIAN C)
+          case 11:
+            html = `
+              <div class="max-w-5xl mx-auto w-full space-y-6">
+                <div class="glass-panel rounded-2xl p-4 flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3">
+                    ${renderPortraitHTML("small")}
+                    <div>
+                      <span class="text-[11px] font-extrabold uppercase tracking-widest text-goldAccent">Bagian C • Memulihkan Motivasi Guru</span>
+                      <h2 class="text-xl sm:text-3xl font-extrabold text-white">Makna Menjadi Guru</h2>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                  <div class="glass-panel rounded-2xl p-6 space-y-2">
+                    <h3 class="text-lg font-extrabold text-cyanGlow">Dedikasi & Pengabdian</h3>
+                    <p class="text-sm text-softGray leading-relaxed">Menghadirkan kesungguhan hati dalam membimbing peserta didik melampaui sekadar kewajiban jam kerja.</p>
+                  </div>
+                  <div class="glass-panel rounded-2xl p-6 space-y-2">
+                    <h3 class="text-lg font-extrabold text-goldAccent">Tanggung Jawab Profesi</h3>
+                    <p class="text-sm text-softGray leading-relaxed">Menjaga mutu persiapan, keteladanan sikap, dan keadilan dalam mendampingi tumbuh kembang siswa.</p>
+                  </div>
+                  <div class="glass-panel rounded-2xl p-6 space-y-2">
+                    <h3 class="text-lg font-extrabold text-white">Kebahagiaan Membantu Siswa</h3>
+                    <p class="text-sm text-softGray leading-relaxed">Merayakan setiap langkah kecil ketika siswa memahami pelajaran dan menemukan kepercayaan dirinya.</p>
+                  </div>
+                </div>
+              </div>
+            `;
+            break;
+
+          // SLIDE 12: INGAT KEMBALI HARI PERTAMA (TIMELINE INTERAKTIF)
+          case 12: {
+            const steps = [
+              { q: "Apa yang menginspirasi kita dahulu?", a: "Keinginan berbagi ilmu, meneladani guru yang berjasa, dan harapan membentuk masa depan peserta didik." },
+              { q: "Apa yang berubah sekarang?", a: "Dinamika tugas, tuntutan administrasi, serta variasi tantangan keseharian yang menuntut penyesuaian." },
+              { q: "Apa yang masih membuat kita bertahan?", a: "Rasa tanggung jawab moral, kepedulian terhadap siswa, dan nilai pengabdian yang dijaga." },
+              { q: "Semangat apa yang perlu kita hidupkan kembali?", a: "Antusiasme belajar, kehangatan menyapa siswa, dan semangat berkolaborasi memajukan sekolah." }
+            ];
+            const cur = steps[state.s12Step] || steps[0];
+            html = `
+              <div class="max-w-5xl mx-auto w-full space-y-5">
+                <div class="text-center space-y-1">
+                  <h2 class="slide-title-main text-2xl sm:text-4xl font-extrabold text-white">Ingat Kembali Hari Pertama</h2>
+                  <p class="text-sm text-softGray">Klik setiap pertanyaan pada linimasa refleksi</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  ${steps.map((st, idx) => `
+                    <button type="button" onclick="window.setS12Step(${idx})"
+                      class="p-4 rounded-2xl border text-left transition ${
+                        state.s12Step === idx ? "bg-electric text-white border-cyanGlow shadow-lg" : "glass-panel text-softGray hover:text-white"
+                      }">
+                      <span class="text-[10px] font-extrabold uppercase">Tahap 0${idx + 1}</span>
+                      <p class="text-sm font-bold text-white mt-1">${escapeHtml(st.q)}</p>
+                    </button>
+                  `).join("")}
+                </div>
+                <div class="glass-panel gold-border rounded-3xl p-6 sm:p-8 space-y-2">
+                  <span class="text-xs font-extrabold uppercase tracking-widest text-goldAccent">Pokok Refleksi</span>
+                  <h3 class="text-xl font-extrabold text-white">${escapeHtml(cur.q)}</h3>
+                  <p class="text-sm sm:text-base text-softGray leading-relaxed">${escapeHtml(cur.a)}</p>
+                </div>
+              </div>
+            `;
+            break;
+          }
+
+          // SLIDE 13: KELELAHAN RUTINITAS VS MENGAJAR BERMAKNA
+          case 13: {
+            const meaningful = state.s13Mode === "meaningful";
+            html = `
+              <div class="max-w-4xl mx-auto w-full space-y-6">
+                <div class="text-center space-y-2">
+                  <h2 class="slide-title-main text-2xl sm:text-4xl font-extrabold text-white">Kelelahan Rutinitas vs Mengajar Bermakna</h2>
+                  <p class="text-sm text-softGray">Menjaga antusiasme profesional dan mengatasi kejenuhan rutinitas</p>
+                  <div class="inline-flex p-1 rounded-2xl bg-midnight border border-white/15">
+                    <button type="button" onclick="window.setS13Mode('routine')"
+                      class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${
+                        !meaningful ? "bg-amber-500/25 text-amber-300" : "text-softGray"
+                      }">
+                      Rutinitas Berulang
+                    </button>
+                    <button type="button" onclick="window.setS13Mode('meaningful')"
+                      class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${
+                        meaningful ? "bg-cyanGlow text-navyDeep" : "text-softGray"
+                      }">
+                      Mengajar Penuh Makna
+                    </button>
+                  </div>
+                </div>
+
+                <div class="glass-panel rounded-3xl p-6 sm:p-8 space-y-3">
+                  <h3 class="text-xl font-extrabold ${meaningful ? "text-cyanGlow" : "text-amber-300"}">
+                    ${meaningful ? "Menghidupkan Kembali Semangat & Makna" : "Dampak Rutinitas Tanpa Pembaruan Makna"}
+                  </h3>
+                  <p class="text-sm sm:text-base text-softGray leading-relaxed">
+                    ${meaningful
+                      ? "Ketika tugas mengajar dikaitkan kembali dengan tujuan mendidik serta didukung kolaborasi rekan sejawat dan variasi kegiatan kelas, semangat dan energi kerja lebih terjaga."
+                      : "Menjalani langkah yang sama terus-menerus tanpa jeda refleksi dan dukungan tim dapat memicu rasa lelah secara profesional."}
+                  </p>
+                </div>
+              </div>
+            `;
+            break;
+          }
+
+          // SLIDE 14: DAMPAK SATU ORANG GURU (KISAH FIKTIF INTERAKTIF)
+          case 14: {
+            const stages = [
+              { title: "1. Siswa Ragu & Kurang Percaya Diri", text: "Contoh ilustratif: Seorang siswa jarang angkat bicara di kelas karena merasa kemampuannya kurang menonjol." },
+              { title: "2. Dukungan & Perhatian Guru", text: "Seorang guru menyapa dengan hangat, memberi arahan yang jelas, dan meyakinkannya bahwa ia mampu mencoba." },
+              { title: "3. Menemukan Potensi Diri", text: "Melalui kesempatan berdiskusi dan berkarya, siswa tersebut mulai berani mengemukakan gagasan." },
+              { title: "4. Kemajuan yang Berarti", text: "Kepercayaan diri yang tumbuh mendorong kemajuan belajar serta sikap yang lebih positif." }
+            ];
+            const cur = stages[state.s14Stage] || stages[0];
+            html = `
+              <div class="max-w-4xl mx-auto w-full space-y-5">
+                <div class="text-center space-y-1">
+                  <span class="text-xs font-extrabold uppercase tracking-widest text-cyanGlow">Kisah Simulasi Pendidikan</span>
+                  <h2 class="slide-title-main text-2xl sm:text-4xl font-extrabold text-white">Dampak Satu Orang Guru</h2>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2">
+                  ${stages.map((s, i) => `
+                    <button type="button" onclick="window.setS14Stage(${i})"
+                      class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+                        state.s14Stage === i ? "bg-goldAccent text-navyDeep" : "glass-panel text-softGray hover:text-white"
+                      }">
+                      Tahap ${i + 1}
+                    </button>
+                  `).join("")}
+                </div>
+                <div class="glass-panel gold-border rounded-3xl p-6 sm:p-8 space-y-2">
+                  <h3 class="text-xl font-extrabold text-white">${escapeHtml(cur.title)}</h3>
+                  <p class="text-sm sm:text-base text-softGray leading-relaxed">${escapeHtml(cur.text)}</p>
+                </div>
+              </div>
+            `;
+            break;
+          }
+
+          // SLIDE 15: PESAN MOTIVASI FULL-SCREEN
+          case 15:
+            html = `
+              <div class="max-w-4xl mx-auto w-full text-center space-y-6">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-goldAccent/15 border border-goldAccent/40 text-goldAccent text-xs font-extrabold uppercase tracking-widest">
+                  Pesan Motivasi
+                </span>
+                <blockquote class="slide-title-main text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight">
+                  “Jangan sampai kita terlalu sibuk menyelesaikan pekerjaan, hingga lupa bahwa pekerjaan kita adalah <span class="text-cyanGlow">membangun masa depan manusia.</span>”
+                </blockquote>
+              </div>
+            `;
+            break;
+
+          // SLIDE 16: GURU MEMBENTUK KARAKTER (BAGIAN D)
+          case 16: {
+            const pillars = [
+              { name: "Integritas", desc: "Kejujuran dan kesesuaian antara nilai yang diyakini, ucapan, serta tindakan." },
+              { name: "Disiplin", desc: "Kebiasaan menepati waktu, aturan, dan kesepakatan secara konsisten." },
+              { name: "Tanggung Jawab", desc: "Kesediaan menuntaskan amanah dan menerima konsekuensi secara dewasa." },
+              { name: "Empati", desc: "Kemampuan merasakan dan memahami sudut pandang peserta didik." },
+              { name: "Keadilan", desc: "Sikap objektif dan setara dalam membimbing serta menilai seluruh siswa." },
+              { name: "Rasa Hormat", desc: "Menghargai martabat, pendapat, dan proses bertumbuh setiap individu." },
+              { name: "Nilai Agama & Moral", desc: "Menanamkan akhlak mulia, adab, dan nilai spiritual dalam kehidupan sekolah." }
+            ];
+            const cur = pillars[state.s16Pillar] || pillars[0];
+            html = `
+              <div class="max-w-5xl mx-auto w-full space-y-5">
+                <div class="glass-panel rounded-2xl p-4 flex items-center gap-3">
+                  ${renderPortraitHTML("small")}
+                  <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-widest text-cyanGlow">Bagian D • Guru Sebagai Teladan</span>
+                    <h2 class="text-xl sm:text-3xl font-extrabold text-white">Guru Membentuk Karakter</h2>
+                  </div>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2">
+                  ${pillars.map((p, i) => `
+                    <button type="button" onclick="window.setS16Pillar(${i})"
+                      class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+                        state.s16Pillar === i ? "bg-electric text-white border border-cyanGlow" : "glass-panel text-softGray hover:text-white"
+                      }">
+                      ${escapeHtml(p.name)}
+                    </button>
+                  `).join("")}
+                </div>
+                <div class="glass-panel gold-border rounded-3xl p-6 text-center space-y-2 max-w-3xl mx-auto">
+                  <h3 class="text-xl font-extrabold text-goldAccent">${escapeHtml(cur.name)}</h3>
+                  <p class="text-sm sm:text-base text-softGray">${escapeHtml(cur.desc)}</p>
+                </div>
+              </div>
+            `;
+            break;
+          }
+
+          // SLIDE 17: SIMULASI PRACTICE WHAT YOU TEACH
+          case 17: {
+            const consistent = state.s17Mode === "consistent";
+            html = `
+              <div class="max-w-5xl mx-auto w-full space-y-5">
+                <div class="text-center space-y-2">
+                  <h2 class="slide-title-main text-2xl sm:text-4xl font-extrabold text-white">Simulasi: Keteladanan dalam Tindakan</h2>
+                  <p class="text-sm text-softGray">Bandingkan pengaruh keteladanan waktu terhadap perilaku siswa</p>
+                  <div class="inline-flex gap-3">
+                    <button type="button" onclick="window.setS17Mode('inconsistent')"
+                      class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${
+                        !consistent ? "bg-amber-500 text-navyDeep" : "bg-midnight text-softGray border border-white/15"
+                      }">
+                      Meminta Disiplin Tapi Sering Terlambat
+                    </button>
+                    <button type="button" onclick="window.setS17Mode('consistent')"
+                      class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${
+                        consistent ? "bg-emerald-400 text-navyDeep" : "bg-midnight text-softGray border border-white/15"
+                      }">
+                      Konsisten Menunjukkan Ketepatan Waktu
+                    </button>
+                  </div>
+                </div>
+                <div class="glass-panel rounded-3xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                  <div class="space-y-2">
+                    <span class="text-xs font-extrabold uppercase text-goldAccent">Kondisi yang Diamati</span>
+                    <h3 class="text-xl font-extrabold text-white">
+                      ${consistent ? "Guru konsisten hadir tepat waktu dan menghargai jadwal belajar" : "Guru meminta siswa disiplin waktu, namun kerap datang terlambat"}
+                    </h3>
+                  </div>
+                  <div class="p-5 rounded-2xl bg-navyDeep/75 border border-white/10 space-y-2">
+                    <span class="text-xs font-extrabold uppercase text-cyanGlow">Kemungkinan Pengaruh pada Siswa</span>
+                    <p class="text-sm sm:text-base text-softGray leading-relaxed">
+                      ${consistent
+                        ? "Siswa lebih mudah meneladani sikap tertib, menyiapkan diri lebih awal, dan menghormati kesepakatan bersama."
+                        : "Pesan kedisiplinan menjadi kurang kuat karena tindakan nyata tidak sejalan dengan imbauan."}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            `;
+            break;
+          }
+
+          // SLIDE 18: STUDI KASUS SISWA KEHILANGAN MOTIVASI
+          case 18: {
+            const opts = [
+              { label: "A. Menegur dengan keras di hadapan seluruh kelas", good: false, exp: "Teguran keras di depan umum berisiko membuat siswa semakin tertutup dan tidak menyelesaikan akar persoalan." },
+              { label: "B. Mengabaikan karena menganggap hal tersebut urusan pribadi", good: false, exp: "Sikap abai dapat membuat siswa merasa kehilangan dukungan saat sedang menghadapi kesulitan." },
+              { label: "C. Mendekati secara empatik, mengajak berdialog, dan berkoordinasi dengan wali kelas/BK", good: true, exp: "Langkah tepat: empati dan komunikasi terbuka membantu memahami kendala siswa, sementara koordinasi dengan wali kelas/BK menjaga keadilan dan tindak lanjut terarah." },
+              { label: "D. Langsung memberi nilai rendah tanpa menanyakan kendala siswa", good: false, exp: "Penilaian tanpa dialog pembinaan kurang mendukung perbaikan motivasi dan proses belajar siswa." }
+            ];
+            const picked = state.s18Choice !== null ? opts[state.s18Choice] : null;
+            html = `
+              <div class="max-w-4xl mx-auto w-full space-y-4">
+                <div class="glass-panel rounded-2xl p-5">
+                  <span class="text-xs font-extrabold uppercase tracking-widest text-goldAccent">Studi Kasus Kelas</span>
+                  <h2 class="text-lg sm:text-2xl font-extrabold text-white mt-1">
+                    Seorang siswa menjadi pendiam, jarang berpartisipasi, dan mengabaikan tugas. Pilih respons guru:
+                  </h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  ${opts.map((o, idx) => `
+                    <button type="button" onclick="window.setS18Choice(${idx})"
+                      class="p-4 rounded-2xl border text-left text-xs sm:text-sm font-bold transition ${
+                        state.s18Choice === idx
+                          ? (o.good ? "bg-emerald-500/25 border-emerald-400 text-white" : "bg-amber-500/25 border-amber-400 text-white")
+                          : "glass-panel text-softGray hover:text-white"
+                      }">
+                      ${escapeHtml(o.label)}
+                    </button>
+                  `).join("")}
+                </div>
+                ${picked ? `
+                  <div class="p-4 rounded-2xl border ${picked.good ? "bg-emerald-500/15 border-emerald-400/50 text-emerald-100" : "bg-amber-500/15 border-amber-400/50 text-amber-100"} text-xs sm:text-sm">
+                    <strong class="block mb-1">Penjelasan Profesional:</strong>
+                    ${escapeHtml(picked.exp)}
+                  </div>
+                ` : ""}
+              </div>
+            `;
+            break;
+          }
+
+          // SLIDE 19: EKOSISTEM SEKOLAH AMAN & SALING MENGHORMATI
+          case 19: {
+            const nodes = [
+              { title: "Mencegah Perundungan", desc: "Menumbuhkan budaya saling menjaga dan merespons cepat setiap bentuk intimidasi." },
+              { title: "Mencegah Diskriminasi", desc: "Memastikan perlakuan yang adil dan inklusif bagi seluruh peserta didik." },
+              { title: "Menghargai Perbedaan", desc: "Menghormati keragaman latar belakang, cara berpikir, dan potensi siswa." },
+              { title: "Komunikasi Positif", desc: "Menggunakan tutur kata yang membangun, santun, dan menguatkan." },
+              { title: "Lingkungan Belajar Aman", desc: "Menciptakan suasana kelas yang nyaman untuk bertanya, berdiskusi, dan bertumbuh." }
+            ];
+            const cur = nodes[state.s19Node] || nodes[0];
+            html = `
+              <div class="max-w-5xl mx-auto w-full space-y-5">
+                <div class="text-center space-y-1">
+                  <h2 class="slide-title-main text-2xl sm:text-4xl font-extrabold text-white">Membangun Sekolah yang Aman dan Saling Menghormati</h2>
+                  <p class="text-sm text-softGray">Klik elemen ekosistem sekolah untuk melihat fokus penguatan</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2">
+                  ${nodes.map((nd, i) => `
+                    <button type="button" onclick="window.setS19Node(${i})"
+                      class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+                        state.s19Node === i ? "bg-cyanGlow text-navyDeep" : "glass-panel text-white hover:border-cyanGlow"
+                      }">
+                      ${escapeHtml(nd.title)}
+                    </button>
+                  `).join("")}
+                </div>
+                <div class="glass-panel rounded-3xl p-6 sm:p-8 max-w-3xl mx-auto text-center space-y-2">
+                  <h3 class="text-xl font-extrabold text-white">${escapeHtml(cur.title)}</h3>
+                  <p class="text-sm sm:text-base text-softGray">${escapeHtml(cur.desc)}</p>
+                </div>
+              </div>
+            `;
+            break;
+          }
+
+          // SLIDE 20: MENATA ULANG PEMBELAJARAN DI KELAS (BAGIAN E)
+          case 20:
+            html = `
+              <div class="max-w-5xl mx-auto w-full space-y-6">
+                <div class="glass-panel rounded-2xl p-4 flex items-center gap-3">
+                  ${renderPortraitHTML("small")}
+                  <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-widest text-cyanGlow">Bagian E • Pembelajaran Inovatif & Berpusat pada Siswa</span>
+                    <h2 class="text-xl sm:text-3xl font-extrabold text-white">Menata Ulang Pembelajaran di Kelas</h2>
+                  </div>
+                </div>
+                <div class="glass-panel gold-border rounded-3xl p-6 sm:p-8 space-y-4">
+                  <h3 class="text-xl font-extrabold text-white">Mengapa Pembelajaran Monoton Perlu Berevolusi?</h3>
+                  <p class="text-sm sm:text-base text-softGray leading-relaxed">
+                    Pembelajaran yang terlalu seragam dan satu arah membuat peserta didik mudah pasif. Dengan merancang pengalaman belajar yang relevan dan interaktif, guru membantu siswa memahami konsep lebih dalam sekaligus menumbuhkan rasa ingin tahu.
+                  </p>
+                </div>
+              </div>
+            `;
+            break;
+
+          // SLIDE 21: SIMULASI KELAS TRADISIONAL VS KELAS AKTIF
+          case 21: {
+            const active = state.s21Mode === "active";
+            html = `
+              <div class="max-w-5xl mx-auto w-full space-y-5">
+                <div class="text-center space-y-2">
+                  <h2 class="slide-title-main text-2xl sm:text-4xl font-extrabold text-white">Simulasi: Kelas Tradisional vs Kelas Aktif</h2>
+                  <div class="inline-flex gap-3">
+                    <button type="button" onclick="window.setS21Mode('traditional')"
+                      class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${
+                        !active ? "bg-amber-500 text-navyDeep" : "bg-midnight text-softGray border border-white/15"
+                      }">
+                      Kelas Tradisional
+                    </button>
+                    <button type="button" onclick="window.setS21Mode('active')"
+                      class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${
+                        active ? "bg-cyanGlow text-navyDeep" : "bg-midnight text-softGray border border-white/15"
+                      }">
+                      Kelas Aktif
+                    </button>
+                  </div>
+                </div>
+                <div class="glass-panel rounded-3xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div class="space-y-2">
+                    <span class="text-xs font-extrabold uppercase text-goldAccent">
+                      ${active ? "PENGALAMAN KELAS AKTIF" : "PENGALAMAN KELAS TRADISIONAL"}
+                    </span>
+                    <h3 class="text-xl font-extrabold text-white">
+                      ${active
+                        ? "Siswa Menyelidiki, Berdiskusi, Bertanya, Berkolaborasi & Mempresentasikan Gagasan"
+                        : "Guru Mendominasi, Siswa Mendengar & Partisipasi Terbatas"}
+                    </h3>
+                  </div>
+                  <div class="p-5 rounded-2xl bg-navyDeep/75 border border-white/10 text-sm text-softGray leading-relaxed">
+                    ${active
+                      ? "Peserta didik terlibat langsung mengolah informasi, saling menanggapi ide, bekerja sama dalam kelompok, dan memaparkan hasil pemikiran mereka dengan bimbingan guru."
+                      : "Alur belajar berpusat pada penjelasan guru dengan keterlibatan aktif siswa yang relatif terbatas."}
+                  </div>
+                </div>
+              </div>
+            `;
+            break;
+          }
+
+          // SLIDE 22: GURU SIAP MASA DEPAN (5 KOMPETENSI)
+          case 22: {
+            const comps = [
+              { title: "1. Berpikir Kritis", app: "Membiasakan siswa menganalisis informasi, menguji argumen, dan menarik kesimpulan logis." },
+              { title: "2. Kreativitas", app: "Memberi ruang bagi siswa merancang ide orisinal dan solusi beragam atas persoalan belajar." },
+              { title: "3. Kolaborasi", app: "Melatih siswa bekerja sama secara efektif, berbagi peran, dan menghargai kontribusi anggota tim." },
+              { title: "4. Komunikasi", app: "Membimbing siswa menyampaikan gagasan secara jelas, terstruktur, dan santun." },
+              { title: "5. Literasi Digital", app: "Mengarahkan siswa menggunakan media dan sumber digital secara cerdas, aman, dan kritis." }
+            ];
+            const cur = comps[state.s22Comp] || comps[0];
+            html = `
+              <div class="max-w-5xl mx-auto w-full space-y-5">
+                <div class="text-center space-y-1">
+                  <h2 class="slide-title-main text-2xl sm:text-4xl font-extrabold text-white">Guru Siap Masa Depan</h2>
+                  <p class="text-sm text-softGray">Lima kompetensi utama dan penerapan praktisnya di kelas</p>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                  ${comps.map((c, i) => `
+                    <button type="button" onclick="window.setS22Comp(${i})"
+                      class="p-3 rounded-xl border text-xs sm:text-sm font-bold transition ${
+                        state.s22Comp === i ? "bg-electric text-white border-cyanGlow" : "glass-panel text-softGray hover:text-white"
+                      }">
+                      ${escapeHtml(c.title)}
+                    </button>
+                  `).join("")}
+                </div>
+                <div class="glass-panel gold-border rounded-3xl p-6 sm:p-8 space-y-2">
+                  <h3 class="text-xl font-extrabold text-goldAccent">${escapeHtml(cur.title)}</h3>
+                  <p class="text-sm sm:text-base text-softGray leading-relaxed">${escapeHtml(cur.app)}</p>
+                </div>
+              </div>
+            `;
+            break;
+          }
+
+          // SLIDE 23: KECERDASAN BUATAN (AI) DALAM PENDIDIKAN
+          case 23: {
+            const aiTabs = {
+              perencanaan: { title: "Perencanaan & Asesmen", desc: "Membantu menyusun draf rencana pembelajaran, variasi pertanyaan, serta rubrik penilaian yang tetap disesuaikan guru." },
+              media: { title: "Media, Diferensiasi & Inspirasi", desc: "Membantu menghasilkan ide analogi, simulasi topik, dan penyesuaian tingkat kesulitan materi bagi siswa." },
+              etika: { title: "Etika Digital, Privasi & Verifikasi Fakta", desc: "AI adalah alat bantu dan tidak menggantikan pertimbangan profesional guru. Selalu cek fakta, jaga privasi data siswa, dan gunakan secara beretika." }
+            };
+            const cur = aiTabs[state.s23Tab] || aiTabs.perencanaan;
+            html = `
+              <div class="max-w-5xl mx-auto w-full space-y-5">
+                <div class="text-center space-y-1">
+                  <h2 class="slide-title-main text-2xl sm:text-4xl font-extrabold text-white">Kecerdasan Buatan (AI) dalam Pendidikan</h2>
+                  <p class="text-sm text-softGray">Asisten pendukung kerja guru dengan menjaga etika, privasi, dan ketepatan fakta</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2">
+                  <button type="button" onclick="window.setS23Tab('perencanaan')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${state.s23Tab === "perencanaan" ? "bg-electric text-white" : "glass-panel text-softGray"}">Perencanaan & Asesmen</button>
+                  <button type="button" onclick="window.setS23Tab('media')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${state.s23Tab === "media" ? "bg-electric text-white" : "glass-panel text-softGray"}">Media & Diferensiasi</button>
+                  <button type="button" onclick="window.setS23Tab('etika')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${state.s23Tab === "etika" ? "bg-goldAccent text-navyDeep" : "glass-panel text-softGray"}">Etika, Privasi & Fakta</button>
+                </div>
+                <div class="glass-panel rounded-3xl p-6 sm:p-8 space-y-2">
+                  <h3 class="text-xl font-extrabold text-cyanGlow">${escapeHtml(cur.title)}</h3>
+                  <p class="text-sm sm:text-base text-softGray leading-relaxed">${escapeHtml(cur.desc)}</p>
+                </div>
+              </div>
+            `;
+            break;
+          }
+
+          // SLIDE 24: SIMULASI PEMBELAJARAN INTERAKTIF (PENCEMARAN LINGKUNGAN)
+          case 24: {
+            const simMap = {
+              investigasi: { title: "Investigasi Kelompok", desc: "Siswa mengamati kondisi lingkungan sekitar, mengumpulkan data temuan, dan menyimpulkan sumber serta dampak pencemaran." },
+              proyek: { title: "Pembelajaran Berbasis Proyek", desc: "Siswa merancang dan melaksanakan proyek nyata pengurangan sampah atau edukasi lingkungan di sekolah." },
+              debat: { title: "Debat Kelas", desc: "Siswa mengkaji sudut pandang berbeda terkait pengelolaan lingkungan secara argumentatif dan saling menghargai." },
+              presentasi: { title: "Presentasi Digital", desc: "Siswa menyusun paparan visual atau digital ringkas untuk menjelaskan solusi pencemaran lingkungan di depan kelas." }
+            };
+            const cur = simMap[state.s24Strategy] || simMap.investigasi;
+            html = `
+              <div class="max-w-5xl mx-auto w-full space-y-5">
+                <div class="text-center space-y-1">
+                  <span class="text-xs font-extrabold uppercase tracking-widest text-cyanGlow">Simulasi Pembelajaran Aktif</span>
+                  <h2 class="text-xl sm:text-3xl font-extrabold text-white">
+                    “Siswa mempelajari pencemaran lingkungan. Bagaimana cara membuat pelajaran lebih menarik?”
+                  </h2>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2">
+                  <button type="button" onclick="window.setS24Strategy('investigasi')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${state.s24Strategy === "investigasi" ? "bg-goldAccent text-navyDeep" : "glass-panel text-softGray"}">Investigasi Kelompok</button>
+                  <button type="button" onclick="window.setS24Strategy('proyek')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${state.s24Strategy === "proyek" ? "bg-goldAccent text-navyDeep" : "glass-panel text-softGray"}">Pembelajaran Berbasis Proyek</button>
+                  <button type="button" onclick="window.setS24Strategy('debat')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${state.s24Strategy === "debat" ? "bg-goldAccent text-navyDeep" : "glass-panel text-softGray"}">Debat Kelas</button>
+                  <button type="button" onclick="window.setS24Strategy('presentasi')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${state.s24Strategy === "presentasi" ? "bg-goldAccent text-navyDeep" : "glass-panel text-softGray"}">Presentasi Digital</button>
+                </div>
+                <div class="glass-panel gold-border rounded-3xl p-6 sm:p-8 space-y-2">
+                  <h3 class="text-xl font-extrabold text-white">${escapeHtml(cur.title)}</h3>
+                  <p class="text-sm sm:text-base text-softGray leading-relaxed">${escapeHtml(cur.desc)}</p>
+                </div>
+              </div>
+            `;
+            break;
+          }
+
+          // SLIDE 25: TANTANGAN REALISTIS SEKOLAH (BAGIAN F)
+          case 25:
+            html = `
+              <div class="max-w-5xl mx-auto w-full space-y-5">
+                <div class="glass-panel rounded-2xl p-4 flex items-center gap-3">
+                  ${renderPortraitHTML("small")}
+                  <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-widest text-goldAccent">Bagian F • Studi Kasus & Pemecahan Masalah</span>
+                    <h2 class="text-xl sm:text-3xl font-extrabold text-white">Tantangan Realistis di Sekolah</h2>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  ${[
+                    ["1. Guru Kurang Berkomunikasi", "Skenario simulasi ketika koordinasi antar guru belum berjalan optimal."],
+                    ["2. Motivasi Siswa Rendah", "Skenario simulasi saat semangat belajar dan partisipasi siswa menurun."],
+                    ["3. Program Sekolah Kurang Kolaborasi", "Skenario simulasi ketika pelaksanaan kegiatan belum melibatkan tim secara merata."],
+                    ["4. Pembelajaran di Kelas Monoton", "Skenario simulasi ketika metode mengajar kurang bervariasi."]
+                  ].map(([t, d]) => `
+                    <div class="glass-panel rounded-2xl p-5 space-y-1.5">
+                      <h3 class="text-base sm:text-lg font-extrabold text-white">${escapeHtml(t)}</h3>
+                      <p class="text-sm text-softGray">${escapeHtml(d)}</p>
+                    </div>
+                  `).join("")}
+                </div>
+                <p class="text-xs text-softGray text-center">Catatan: Skenario ini merupakan studi kasus simulasi latihan pemecahan masalah.</p>
+              </div>
+            `;
+            break;
+
+          // SLIDE 26: LABORATORIUM STUDI KASUS INTERAKTIF
+          case 26: {
+            const cases = [
+              {
+                title: "Kasus 1: Komunikasi Antar Guru",
+                sit: "Simulasi: Koordinasi pembinaan siswa antar mata pelajaran belum berjalan rutin.",
+                prob: "Penanganan siswa kurang selaras antara satu jam pelajaran dan berikutnya.",
+                root: "Kurangnya forum komunikasi singkat dan kebiasaan menyimpan kendala sendiri.",
+                q: "Bagaimana membangun komunikasi rutin yang efektif dan ringan?",
+                sol: "Menyepakati pertukaran informasi singkat dan koordinasi terbuka antar guru.",
+                out: "Keselarasan pembinaan meningkat dan beban kerja terasa lebih terbagi."
+              },
+              {
+                title: "Kasus 2: Motivasi Siswa Rendah",
+                sit: "Simulasi: Sebagian siswa kurang bersemangat mengikuti pelajaran dan menunda tugas.",
+                prob: "Keterlibatan dan kepercayaan diri belajar siswa menurun.",
+                root: "Keterkaitan materi dengan pengalaman nyata belum terbangun optimal.",
+                q: "Pendekatan apa yang dapat menumbuhkan kembali minat belajar siswa?",
+                sol: "Menghadirkan pemantik kontekstual, apresiasi usaha, dan umpan balik membangun.",
+                out: "Siswa lebih aktif terlibat dan menunjukkan perkembangan positif."
+              },
+              {
+                title: "Kasus 3: Program Kurang Kolaborasi",
+                sit: "Simulasi: Kegiatan sekolah hanya bertumpu pada sebagian kecil penggerak.",
+                prob: "Pelaksanaan program terasa berat dan kurang merata.",
+                root: "Perencanaan dan pembagian peran belum melibatkan tim secara luas.",
+                q: "Bagaimana memperkuat kolaborasi sejak tahap perencanaan program?",
+                sol: "Menyusun rencana bersama dan membagi tugas sesuai kekuatan masing-masing.",
+                out: "Program berjalan lebih ringan, merata, dan memiliki dukungan luas."
+              },
+              {
+                title: "Kasus 4: Pembelajaran Monoton",
+                sit: "Simulasi: Kelas berlangsung dengan pola satu arah secara berulang.",
+                prob: "Perhatian siswa cepat menurun di pertengahan sesi.",
+                root: "Kurangnya variasi aktivitas aktif dan diskusi terarah.",
+                q: "Langkah praktis apa yang bisa diterapkan untuk menyegarkan kelas?",
+                sol: "Mengombinasikan pemaparan singkat dengan diskusi kelompok dan presentasi.",
+                out: "Suasana belajar lebih hidup dan pemahaman siswa lebih kuat."
+              }
+            ];
+            const cur = cases[state.s26Case] || cases[0];
+            html = `
+              <div class="max-w-6xl mx-auto w-full space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h2 class="text-xl sm:text-3xl font-extrabold text-white">Laboratorium Studi Kasus</h2>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${cases.map((c, i) => `
+                      <button type="button" onclick="window.setS26Case(${i})"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold ${
+                          state.s26Case === i ? "bg-electric text-white" : "glass-panel text-softGray hover:text-white"
+                        }">
+                        Kasus ${i + 1}
+                      </button>
+                    `).join("")}
+                  </div>
+                </div>
+
+                <div class="glass-panel rounded-3xl p-5 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                  <div class="space-y-3">
+                    <div class="p-3.5 rounded-2xl bg-navyDeep/70 border border-white/10">
+                      <span class="text-[10px] font-extrabold uppercase text-cyanGlow">Situasi & Masalah</span>
+                      <p class="text-white mt-1">${escapeHtml(cur.sit)}</p>
+                      <p class="text-amber-300 mt-1.5 font-medium">Masalah: ${escapeHtml(cur.prob)}</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-navyDeep/70 border border-white/10">
+                      <span class="text-[10px] font-extrabold uppercase text-goldAccent">Akar Penyebab</span>
+                      <p class="text-softGray mt-1">${escapeHtml(cur.root)}</p>
+                    </div>
+                  </div>
+
+                  <div class="p-4 rounded-2xl bg-navyDeep/70 border border-white/10 flex flex-col justify-between">
+                    <div>
+                      <span class="text-[10px] font-extrabold uppercase text-cyanGlow">Pertanyaan Diskusi</span>
+                      <p class="text-sm sm:text-base font-bold text-white mt-2">“${escapeHtml(cur.q)}”</p>
+                    </div>
+                    <p class="text-xs text-softGray mt-4">Gunakan untuk memandu diskusi solusi di kelompok.</p>
+                  </div>
+
+                  <div class="space-y-3">
+                    <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/35">
+                      <span class="text-[10px] font-extrabold uppercase text-emerald-300">Kemungkinan Solusi</span>
+                      <p class="text-white mt-1">${escapeHtml(cur.sol)}</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-electric/15 border border-cyanGlow/35">
+                      <span class="text-[10px] font-extrabold uppercase text-cyanGlow">Hasil yang Diharapkan</span>
+                      <p class="text-white mt-1">${escapeHtml(cur.out)}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+            break;
+          }
+
+          // SLIDE 27: DARI MENGELUH MENUJU PEMECAHAN MASALAH
+          case 27: {
+            const flow = [
+              { name: "MENGELUH", desc: "Berhenti pada keluhan tanpa langkah perbaikan." },
+              { name: "MENGIDENTIFIKASI", desc: "Mengenali fakta dan pokok persoalan secara jernih." },
+              { name: "BERDISKUSI", desc: "Membuka ruang dialog yang sehat dan saling menghormati." },
+              { name: "BERKOLABORASI", desc: "Menyatukan peran dan kekuatan tim." },
+              { name: "BERTINDAK", desc: "Melaksanakan langkah nyata yang disepakati." },
+              { name: "MENGEVALUASI", desc: "Menilai hasil dan menyempurnakan langkah lanjutan." }
+            ];
+            const cur = flow[state.s27Step] || flow[5];
+            html = `
+              <div class="max-w-6xl mx-auto w-full space-y-6">
+                <div class="text-center space-y-1">
+                  <h2 class="slide-title-main text-2xl sm:text-4xl font-extrabold text-white">Dari Mengeluh Menuju Pemecahan Masalah</h2>
+                  <p class="text-sm text-softGray">Klik tahapan untuk menelusuri alur transformasi</p>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                  ${flow.map((f, i) => `
+                    <button type="button" onclick="window.setS27Step(${i})"
+                      class="p-3.5 rounded-2xl border text-center transition ${
+                        i <= state.s27Step
+                          ? (i === 0 ? "bg-rose-500/25 border-rose-400 text-rose-200" : "bg-electric text-white border-cyanGlow shadow-lg")
+                          : "glass-panel text-softGray"
+                      }">
+                      <span class="text-[10px] font-extrabold block opacity-80">TAHAP ${i + 1}</span>
+                      <span class="text-xs sm:text-sm font-black mt-1 block">${escapeHtml(f.name)}</span>
+                    </button>
+                  `).join("")}
+                </div>
+                <div class="glass-panel gold-border rounded-3xl p-6 text-center max-w-3xl mx-auto space-y-1.5">
+                  <h3 class="text-xl font-extrabold text-goldAccent">${escapeHtml(cur.name)}</h3>
+                  <p class="text-sm sm:text-base text-white">${escapeHtml(cur.desc)}</p>
+                </div>
+              </div>
+            `;
+            break;
+          }
+
+          // SLIDE 28: MEMBANGUN SEKOLAH UNGGUL BERSAMA (BAGIAN G)
+          case 28:
+            html = `
+              <div class="max-w-5xl mx-auto w-full space-y-6">
+                <div class="glass-panel rounded-2xl p-4 flex items-center gap-3">
+                  ${renderPortraitHTML("small")}
+                  <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-widest text-cyanGlow">Bagian G • Satu Visi, Satu Komitmen</span>
+                    <h2 class="text-xl sm:text-3xl font-extrabold text-white">Membangun Sekolah Unggul Bersama</h2>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  ${[
+                    "Visi Bersama",
+                    "Tanggung Jawab Kolektif",
+                    "Saling Menghormati",
+                    "Kedisiplinan",
+                    "Kolaborasi",
+                    "Perbaikan Berkelanjutan"
+                  ].map((item, i) => `
+                    <div class="glass-panel rounded-2xl p-5 flex items-center gap-3">
+                      <span class="w-9 h-9 rounded-xl bg-goldAccent/20 text-goldAccent font-black flex items-center justify-center shrink-0">0${i + 1}</span>
+                      <span class="text-base font-extrabold text-white">${escapeHtml(item)}</span>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            `;
+            break;
+
+          // SLIDE 29: TIGA KOMITMEN
+          case 29: {
+            const items = [
+              { title: "1. Satu Perubahan Pribadi", desc: "Menentukan satu sikap atau kebiasaan pribadi yang diperkuat mulai hari ini." },
+              { title: "2. Satu Perubahan Praktik Kelas", desc: "Menentukan satu pembaruan cara mengajar yang lebih melibatkan dan menginspirasi siswa." },
+              { title: "3. Satu Kontribusi Tim Sekolah", desc: "Menentukan satu kontribusi nyata untuk memperkuat kekompakan dan kerja sama guru." }
+            ];
+            html = `
+              <div class="max-w-5xl mx-auto w-full space-y-6">
+                <div class="text-center space-y-1">
+                  <h2 class="slide-title-main text-2xl sm:text-4xl font-extrabold text-white">Tiga Komitmen</h2>
+                  <p class="text-sm text-softGray">Klik kartu untuk menandai komitmen yang dipilih</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                  ${items.map((it, idx) => {
+                    const checked = !!state.s29Checks[idx];
+                    return `
+                      <div onclick="window.toggleS29Check(${idx})"
+                        class="cursor-pointer glass-panel rounded-3xl p-6 border transition flex flex-col justify-between space-y-4 ${
+                          checked ? "gold-border" : "border-white/10 opacity-70"
+                        }">
+                        <div class="space-y-2">
+                          <span class="text-xs font-extrabold uppercase text-cyanGlow">${checked ? "TERPILIH ✓" : "KLIK UNTUK MEMILIH"}</span>
+                          <h3 class="text-lg sm:text-xl font-extrabold text-white">${escapeHtml(it.title)}</h3>
+                          <p class="text-sm text-softGray leading-relaxed">${escapeHtml(it.desc)}</p>
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            `;
+            break;
+          }
+
+          // SLIDE 30: COMMITMENT WALL + JAJAK PENDAPAT LOKAL
+          case 30: {
+            const totalVotes = Object.values(state.pollVotes).reduce((sum, v) => sum + Number(v || 0), 0);
+            html = `
+              <div class="max-w-6xl mx-auto w-full space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h2 class="text-xl sm:text-3xl font-extrabold text-white">Commitment Wall & Jajak Pendapat Lokal</h2>
+                    <p class="text-xs text-softGray">Disimpan secara lokal pada perangkat ini (mode sesi lokal, bukan sinkronisasi multi-perangkat langsung)</p>
+                  </div>
+                  <button type="button" onclick="window.print()"
+                    class="px-4 py-2 rounded-xl bg-goldAccent text-navyDeep text-xs sm:text-sm font-extrabold hover:brightness-110 transition no-print">
+                    Cetak / Simpan PDF
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                  <!-- Commitment Wall -->
+                  <div class="lg:col-span-7 glass-panel rounded-2xl p-4 space-y-3">
+                    <form onsubmit="window.handleCommitmentSubmit(event)" class="space-y-2 no-print">
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input id="commit-name-input" type="text" placeholder="Nama Guru (opsional)"
+                          class="rounded-xl bg-navyDeep/80 border border-white/15 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-cyanGlow" />
+                        <input id="commit-role-input" type="text" placeholder="Peran / Mata Pelajaran (opsional)"
+                          class="rounded-xl bg-navyDeep/80 border border-white/15 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-cyanGlow" />
+                      </div>
+                      <div class="flex gap-2">
+                        <input id="commit-text-input" type="text" required placeholder="Tuliskan komitmen nyata Anda..."
+                          class="flex-1 rounded-xl bg-navyDeep/80 border border-white/15 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-cyanGlow" />
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-electric hover:bg-blue-500 text-xs sm:text-sm font-bold text-white shrink-0">
+                          Simpan
+                        </button>
+                      </div>
+                    </form>
+
+                    <div class="max-h-56 overflow-y-auto space-y-2 pr-1">
+                      ${state.commitments.map(c => `
+                        <div class="print-card p-3 rounded-xl bg-navyDeep/75 border border-goldAccent/30 flex items-start justify-between gap-2">
+                          <div>
+                            <p class="text-xs font-extrabold text-goldAccent">
+                              ${escapeHtml(c.name)} <span class="text-cyanGlow font-normal">• ${escapeHtml(c.role)}</span>
+                            </p>
+                            <p class="text-xs sm:text-sm text-white mt-0.5">“${escapeHtml(c.text)}”</p>
+                          </div>
+                          ${state.commitments.length > 1 ? `
+                            <button type="button" onclick="window.deleteCommitment(${c.id})"
+                              class="text-xs text-softGray hover:text-rose-400 px-1.5 no-print" title="Hapus">✕</button>
+                          ` : ""}
+                        </div>
+                      `).join("")}
+                    </div>
+                  </div>
+
+                  <!-- Jajak Pendapat Lokal -->
+                  <div class="lg:col-span-5 glass-panel rounded-2xl p-4 space-y-3">
+                    <div>
+                      <span class="text-[10px] font-extrabold uppercase tracking-wider text-cyanGlow">Jajak Pendapat Lokal</span>
+                      <h3 class="text-sm sm:text-base font-extrabold text-white mt-0.5">
+                        “Menurut Anda, apa yang paling penting untuk memajukan sekolah?”
+                      </h3>
+                    </div>
+                    <div class="space-y-2">
+                      ${Object.entries(state.pollVotes).map(([label, votes]) => {
+                        const pct = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
+                        const active = state.lastPollChoice === label;
+                        return `
+                          <button type="button" onclick="window.voteLocalPoll('${escapeAttr(label)}')"
+                            class="w-full text-left p-2.5 rounded-xl border transition ${
+                              active ? "bg-electric/25 border-cyanGlow" : "bg-navyDeep/70 border-white/10 hover:border-white/30"
+                            }">
+                            <div class="flex justify-between text-xs font-bold text-white mb-1">
+                              <span>${escapeHtml(label)}</span>
+                              <span class="text-goldAccent">${votes} (${pct}%)</span>
+                            </div>
+                            <div class="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                              <div class="h-full bg-gradient-to-r from-electric to-cyanGlow transition-all duration-300" style="width: ${pct}%"></div>
+                            </div>
+                          </button>
+                        `;
+                      }).join("")}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+            break;
+          }
+
+          // SLIDE 31: KUIS INTERAKTIF 10 SOAL
+          case 31: {
+            const qObj = QUIZ_DATA[state.quizIndex] || QUIZ_DATA[0];
+            const chosen = state.quizAnswers[state.quizIndex];
+            const answered = chosen !== undefined;
+            const correctTotal = QUIZ_DATA.reduce((acc, item, idx) => acc + (state.quizAnswers[idx] === item.correct ? 1 : 0), 0);
+            const pct = Math.round((correctTotal / QUIZ_DATA.length) * 100);
+            const qProgress = ((state.quizIndex + 1) / QUIZ_DATA.length) * 100;
+
+            if (state.quizFinished) {
+              html = `
+                <div class="max-w-2xl mx-auto w-full glass-panel gold-border rounded-3xl p-7 sm:p-9 text-center space-y-4">
+                  <span class="text-xs font-extrabold uppercase tracking-widest text-goldAccent">Hasil Kuis Pengetahuan</span>
+                  <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Ringkasan Skor Anda</h2>
+                  <div class="text-4xl sm:text-5xl font-black text-cyanGlow">${pct}%</div>
+                  <p class="text-base font-bold text-white">Skor: ${correctTotal} dari ${QUIZ_DATA.length} soal benar</p>
+                  <p class="text-sm text-softGray leading-relaxed">
+                    ${pct >= 80
+                      ? "Pemahaman yang sangat baik atas semangat, keteladanan, kolaborasi, dan praktik pembelajaran bermakna."
+                      : "Terima kasih telah mengikuti kuis. Setiap refleksi menjadi bekal penguatan dalam praktik sehari-hari."}
+                  </p>
+                  <button type="button" onclick="window.restartQuiz()"
+                    class="px-5 py-2.5 rounded-xl bg-electric hover:bg-blue-500 text-sm font-extrabold text-white">
+                    Ulangi Kuis
+                  </button>
+                </div>
+              `;
+            } else {
+              html = `
+                <div class="max-w-4xl mx-auto w-full glass-panel rounded-3xl p-5 sm:p-7 space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-goldAccent">
+                      Kuis Interaktif • Soal ${state.quizIndex + 1} / ${QUIZ_DATA.length}
+                    </span>
+                    <span class="text-xs font-bold text-cyanGlow">
+                      Skor Sementara: ${correctTotal} / ${QUIZ_DATA.length} (${pct}%)
+                    </span>
+                  </div>
+
+                  <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-electric to-goldAccent transition-all duration-300" style="width: ${qProgress}%"></div>
+                  </div>
+
+                  <h3 class="text-base sm:text-xl font-extrabold text-white leading-snug">
+                    ${state.quizIndex + 1}. ${escapeHtml(qObj.q)}
+                  </h3>
+
+                  <div class="grid grid-cols-1 gap-2.5">
+                    ${qObj.options.map((opt, idx) => {
+                      let cls = "bg-navyDeep/80 border-white/15 text-white hover:border-cyanGlow";
+                      if (answered) {
+                        if (idx === qObj.correct) {
+                          cls = "bg-emerald-500/25 border-emerald-400 text-emerald-100";
+                        } else if (idx === chosen) {
+                          cls = "bg-rose-500/25 border-rose-400 text-rose-100";
+                        } else {
+                          cls = "bg-navyDeep/40 border-white/10 text-softGray opacity-65";
+                        }
+                      }
+                      return `
+                        <button type="button" ${answered ? "disabled" : `onclick="window.answerQuiz(${idx})"`}
+                          class="p-3.5 rounded-xl border text-left text-xs sm:text-sm font-semibold transition flex items-start gap-2.5 ${cls}">
+                          <span class="font-extrabold text-goldAccent">${String.fromCharCode(65 + idx)}.</span>
+                          <span>${escapeHtml(opt)}</span>
+                        </button>
+                      `;
+                    }).join("")}
+                  </div>
+
+                  ${answered ? `
+                    <div class="p-3.5 rounded-xl bg-electric/15 border border-cyanGlow/40 text-xs sm:text-sm text-white">
+                      <span class="font-extrabold text-cyanGlow">${chosen === qObj.correct ? "Jawaban Benar ✓ — " : "Penjelasan Jawaban — "}</span>
+                      ${escapeHtml(qObj.explanation)}
+                    </div>
+                  ` : ""}
+
+                  <div class="flex items-center justify-between pt-2">
+                    <button type="button" onclick="window.prevQuizQuestion()" ${state.quizIndex === 0 ? "disabled" : ""}
+                      class="px-4 py-2 rounded-xl bg-white/10 disabled:opacity-35 text-xs font-bold text-white">
+                      Soal Sebelumnya
+                    </button>
+                    ${state.quizIndex < QUIZ_DATA.length - 1 ? `
+                      <button type="button" onclick="window.nextQuizQuestion()"
+                        class="px-5 py-2 rounded-xl bg-electric hover:bg-blue-500 text-xs sm:text-sm font-bold text-white">
+                        Soal Berikutnya
+                      </button>
+                    ` : `
+                      <button type="button" onclick="window.finishQuiz()"
+                        class="px-5 py-2 rounded-xl bg-goldAccent text-navyDeep text-xs sm:text-sm font-extrabold">
+                        Lihat Skor Akhir
+                      </button>
+                    `}
+                  </div>
+                </div>
+              `;
+            }
+            break;
+          }
+
+          // SLIDE 32: DEKLARASI / IKRAR GURU
+          case 32:
+            html = `
+              <div class="max-w-4xl mx-auto w-full space-y-4">
+                <div class="text-center space-y-1">
+                  <p class="text-sm sm:text-lg font-extrabold text-cyanGlow">
+                    “Jika bukan kita yang memulai perubahan, siapa lagi? Jika bukan sekarang, kapan lagi?”
+                  </p>
+                  <h2 class="text-xl sm:text-3xl font-black text-goldAccent tracking-wide">
+                    IKRAR GURU SMA NEGERI 1 SIMPANG TIGA
+                  </h2>
+                </div>
+
+                <div class="glass-panel gold-border rounded-3xl p-5 sm:p-8 space-y-3 text-center">
+                  <p class="text-sm sm:text-lg font-bold text-white leading-relaxed">
+                    “Kami adalah guru SMA Negeri 1 Simpang Tiga.
+                  </p>
+                  <p class="text-sm sm:text-lg text-white/95 leading-relaxed">
+                    Kami berkomitmen menjaga kekompakan, saling menghormati, saling mendukung, dan menghilangkan ego pribadi.
+                  </p>
+                  <p class="text-sm sm:text-lg text-white/95 leading-relaxed">
+                    Kami akan mengajar dengan hati, mendidik dengan keteladanan, bekerja dengan tanggung jawab, serta memberikan pelayanan terbaik kepada peserta didik.
+                  </p>
+                  <p class="text-sm sm:text-lg text-white/95 leading-relaxed">
+                    Kami tidak akan membiarkan masalah sekolah menjadi tanggung jawab satu atau dua orang saja.
+                  </p>
+                  <p class="text-sm sm:text-lg font-bold text-white leading-relaxed">
+                    Kami adalah satu keluarga besar yang memiliki tanggung jawab bersama untuk memajukan sekolah.”
+                  </p>
+                  <div class="pt-3 border-t border-white/15">
+                    <p class="text-base sm:text-2xl font-black tracking-wider text-goldAccent">
+                      GURU KOMPAK, SISWA HEBAT, SEKOLAH BERMARTABAT!
+                    </p>
+                  </div>
+                </div>
+              </div>
+            `;
+            break;
+
+          // SLIDE 33: PENUTUP & IDENTITAS PEMATERI
+          case 33:
+            html = `
+              <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                  <span class="inline-block px-4 py-1.5 rounded-full bg-cyanGlow/15 border border-cyanGlow/40 text-cyanGlow text-xs font-extrabold uppercase tracking-widest">
+                    Penutup • ${escapeHtml(PRESENTER.school)}
+                  </span>
+                  <blockquote class="slide-title-main text-2xl sm:text-4xl font-black text-white leading-tight">
+                    “SEKOLAH HEBAT TIDAK DIBANGUN OLEH <span class="text-goldAccent">SATU ORANG HEBAT</span>, TETAPI OLEH <span class="text-cyanGlow">BANYAK GURU YANG MAU BERGERAK BERSAMA.</span>”
+                  </blockquote>
+                  <div class="inline-block px-5 py-2 rounded-xl bg-goldAccent/15 border border-goldAccent/50">
+                    <span class="text-sm sm:text-base font-black tracking-[0.18em] text-goldAccent">
+                      ${escapeHtml(PRESENTER.tagline)}
+                    </span>
+                  </div>
+                  <div class="pt-3 border-t border-white/15 max-w-xl mx-auto lg:mx-0">
+                    <p class="text-lg sm:text-2xl font-extrabold text-white">${escapeHtml(PRESENTER.name)}</p>
+                    <p class="text-xs sm:text-sm text-cyanGlow">${escapeHtml(PRESENTER.position)} — ${escapeHtml(PRESENTER.institution)}</p>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-5 flex flex-col items-center">
+                  <div class="relative animate-float">
+                    <div class="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-goldAccent/30 via-electric/20 to-cyanGlow/30 blur-xl"></div>
+                    ${renderPortraitHTML("large", "relative z-10")}
+                  </div>
+                  <input id="local-photo-uploader" type="file" accept="image/*" class="hidden" onchange="window.handleLocalPhotoFile(this)" />
+                </div>
+              </div>
+            `;
+            break;
+        }
+
+        viewport.innerHTML = `<div class="animate-slide-in w-full">${html}</div>`;
+      }
+
+      // ----------------------------------------------------------------------
+      // 8. HANDLER INTERAKSI SIMULASI, TIMER, COMMITMENT WALL & KUIS
+      // ----------------------------------------------------------------------
+      window.setS4Mode = (m) => { state.s4Mode = m; renderSlide(); };
+      window.setS7Scenario = (s) => { state.s7Scenario = s; renderSlide(); };
+      window.setS8Selected = (i) => { state.s8Selected = i; renderSlide(); };
+      window.setS9Aligned = (a) => { state.s9Aligned = a; renderSlide(); };
+      window.setS12Step = (i) => { state.s12Step = i; renderSlide(); };
+      window.setS13Mode = (m) => { state.s13Mode = m; renderSlide(); };
+      window.setS14Stage = (i) => { state.s14Stage = i; renderSlide(); };
+      window.setS16Pillar = (i) => { state.s16Pillar = i; renderSlide(); };
+      window.setS17Mode = (m) => { state.s17Mode = m; renderSlide(); };
+      window.setS18Choice = (i) => { state.s18Choice = i; renderSlide(); };
+      window.setS19Node = (i) => { state.s19Node = i; renderSlide(); };
+      window.setS21Mode = (m) => { state.s21Mode = m; renderSlide(); };
+      window.setS22Comp = (i) => { state.s22Comp = i; renderSlide(); };
+      window.setS23Tab = (t) => { state.s23Tab = t; renderSlide(); };
+      window.setS24Strategy = (st) => { state.s24Strategy = st; renderSlide(); };
+      window.setS26Case = (i) => { state.s26Case = i; renderSlide(); };
+      window.setS27Step = (i) => { state.s27Step = i; renderSlide(); };
+      window.toggleS29Check = (idx) => {
+        state.s29Checks[idx] = !state.s29Checks[idx];
+        renderSlide();
+      };
+
+      // Timer Diskusi Kelompok (Slide 10)
+      window.toggleGroupTimer = () => {
+        state.s10Running = !state.s10Running;
+        renderSlide();
+      };
+      window.resetGroupTimer = () => {
+        state.s10Running = false;
+        state.s10Seconds = 300;
+        renderSlide();
+      };
+      window.updateGroupAnswer = (key, val) => {
+        state.s10Answers[key] = val;
+      };
+
+      // Commitment Wall & Jajak Pendapat Lokal (Slide 30)
+      window.handleCommitmentSubmit = (e) => {
+        e.preventDefault();
+        const nameEl = document.getElementById("commit-name-input");
+        const roleEl = document.getElementById("commit-role-input");
+        const textEl = document.getElementById("commit-text-input");
+        if (!textEl || !textEl.value.trim()) return;
+
+        state.commitments.unshift({
+          id: Date.now(),
+          name: (nameEl && nameEl.value.trim()) || "Guru SMA Negeri 1 Simpang Tiga",
+          role: (roleEl && roleEl.value.trim()) || "Pendidik",
+          text: textEl.value.trim()
+        });
+        safeSetStorage(STORAGE_KEYS.commitments, state.commitments);
+        renderSlide();
+      };
+
+      window.deleteCommitment = (id) => {
+        state.commitments = state.commitments.filter(item => item.id !== id);
+        safeSetStorage(STORAGE_KEYS.commitments, state.commitments);
+        renderSlide();
+      };
+
+      window.voteLocalPoll = (label) => {
+        state.pollVotes[label] = Number(state.pollVotes[label] || 0) + 1;
+        state.lastPollChoice = label;
+        safeSetStorage(STORAGE_KEYS.poll, state.pollVotes);
+        renderSlide();
+      };
+
+      // Kuis 10 Soal (Slide 31)
+      window.answerQuiz = (optIdx) => {
+        state.quizAnswers[state.quizIndex] = optIdx;
+        renderSlide();
+      };
+      window.prevQuizQuestion = () => {
+        state.quizIndex = Math.max(0, state.quizIndex - 1);
+        renderSlide();
+      };
+      window.nextQuizQuestion = () => {
+        state.quizIndex = Math.min(QUIZ_DATA.length - 1, state.quizIndex + 1);
+        renderSlide();
+      };
+      window.finishQuiz = () => {
+        state.quizFinished = true;
+        renderSlide();
+      };
+      window.restartQuiz = () => {
+        state.quizIndex = 0;
+        state.quizAnswers = {};
+        state.quizFinished = false;
+        renderSlide();
+      };
+
+      // ----------------------------------------------------------------------
+      // 9. EVENT LISTENER GLOBAL (TOMBOL, KEYBOARD, FULLSCREEN, TIMER)
+      // ----------------------------------------------------------------------
+      btnPrev?.addEventListener("click", () => goToSlide(state.slideIndex - 1));
+      btnNext?.addEventListener("click", () => goToSlide(state.slideIndex + 1));
+      btnRestart?.addEventListener("click", () => {
+        state.sessionSeconds = 0;
+        goToSlide(0);
+      });
+
+      document.getElementById("btn-toggle-notes")?.addEventListener("click", () => {
+        state.notesOpen = !state.notesOpen;
+        notesDrawer?.classList.toggle("hidden", !state.notesOpen);
+      });
+      document.getElementById("btn-close-notes")?.addEventListener("click", () => {
+        state.notesOpen = false;
+        notesDrawer?.classList.add("hidden");
+      });
+
+      document.getElementById("btn-overview")?.addEventListener("click", () => {
+        renderOverviewGrid();
+        overviewModal?.classList.remove("hidden");
+      });
+      document.getElementById("btn-close-overview")?.addEventListener("click", () => {
+        overviewModal?.classList.add("hidden");
+      });
+
+      document.getElementById("btn-toggle-projector")?.addEventListener("click", (e) => {
+        state.projectorMode = !state.projectorMode;
+        document.body.classList.toggle("projector-mode", state.projectorMode);
+        e.currentTarget.classList.toggle("border-goldAccent", state.projectorMode);
+        e.currentTarget.classList.toggle("text-goldAccent", state.projectorMode);
+      });
+
+      document.getElementById("btn-toggle-motion")?.addEventListener("click", (e) => {
+        state.reduceMotion = !state.reduceMotion;
+        document.body.classList.toggle("reduce-motion", state.reduceMotion);
+        e.currentTarget.textContent = state.reduceMotion ? "Animasi: OFF" : "Animasi: ON";
+      });
+
+      document.getElementById("btn-session-timer")?.addEventListener("click", () => {
+        state.sessionRunning = !state.sessionRunning;
+      });
+
+      document.getElementById("btn-fullscreen")?.addEventListener("click", async () => {
+        try {
+          if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+          } else {
+            await document.exitFullscreen();
+          }
+        } catch (err) {
+          // Abaikan jika dibatasi konteks browser
+        }
+      });
+
+      // Navigasi keyboard aman (tidak bentrok saat fokus berada di input/textarea)
+      document.addEventListener("keydown", (e) => {
+        const tag = document.activeElement && document.activeElement.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
+
+        if (overviewModal && !overviewModal.classList.contains("hidden")) {
+          if (e.key === "Escape") overviewModal.classList.add("hidden");
+          return;
+        }
+
+        if (e.key === "ArrowRight" || e.key === "PageDown") {
+          e.preventDefault();
+          goToSlide(state.slideIndex + 1);
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          e.preventDefault();
+          goToSlide(state.slideIndex - 1);
+        }
+      });
+
+      // Dukungan gestur geser kiri/kanan pada HP & tablet
+      let touchStartX = 0;
+      let touchStartY = 0;
+      viewport?.addEventListener("touchstart", (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      viewport?.addEventListener("touchend", (e) => {
+        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+        const tag = document.activeElement && document.activeElement.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
+
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) goToSlide(state.slideIndex + 1);
+          else goToSlide(state.slideIndex - 1);
+        }
+      }, { passive: true });
+
+      // Interval waktu pelatihan (120 menit) & timer diskusi kelompok (slide 10)
+      setInterval(() => {
+        if (state.sessionRunning) {
+          state.sessionSeconds += 1;
+          const lbl = document.getElementById("session-timer-label");
+          if (lbl) lbl.textContent = `${formatClock(state.sessionSeconds)} / 120:00`;
+        }
+        if (state.s10Running && state.s10Seconds > 0) {
+          state.s10Seconds -= 1;
+          const disp = document.getElementById("group-timer-display");
+          if (disp) disp.textContent = formatClock(state.s10Seconds);
+          if (state.s10Seconds === 0) state.s10Running = false;
+        }
+      }, 1000);
+
+      // Inisialisasi tampilan awal
+      goToSlide(0);
+    })();
+  </script>
+</body>
+</html>
